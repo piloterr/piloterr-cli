@@ -4,6 +4,94 @@ import type { CommandDefinition } from "./types.js";
 
 export const COMMANDS: readonly CommandDefinition[] = [
   {
+    command: "abcnetau-article",
+    operation: "abcnetau_article",
+    path: "/v2/abcnetau/article",
+    methods: ["GET", "POST"],
+    summary: "ABC News Australia Article",
+    description:
+      "Read one ABC News Australia story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "ABC News Australia article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "abcnetau-search",
+    operation: "abcnetau_search",
+    path: "/v2/abcnetau/search",
+    methods: ["GET", "POST"],
+    summary: "ABC News Australia Search",
+    description:
+      "List ABC News Australia stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a ABC News Australia URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "aboutyou-product",
     operation: "aboutyou_product",
     path: "/v2/aboutyou/product",
@@ -204,6 +292,361 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           'When true, return the raw HTML page source as {"result": "..."} instead of structured JSON. Defaults to false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "actuenvironnement-article",
+    operation: "actuenvironnement_article",
+    path: "/v2/actuenvironnement/article",
+    methods: ["GET", "POST"],
+    summary: "Actu-Environnement Article",
+    description:
+      "Read one Actu-Environnement story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Actu-Environnement article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "actuenvironnement-search",
+    operation: "actuenvironnement_search",
+    path: "/v2/actuenvironnement/search",
+    methods: ["GET", "POST"],
+    summary: "Actu-Environnement Search",
+    description:
+      "List Actu-Environnement stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Actu-Environnement URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "adidas-product",
+    operation: "adidas_product",
+    path: "/v2/adidas/product",
+    methods: ["GET", "POST"],
+    summary: "Adidas Product",
+    description:
+      "Read an adidas.fr product, including the selling price and the sizes shown on the page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "adidas.fr product URL (/{slug}/{id}.html).",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description: "Store. fr is adidas.fr.",
+        default: "fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "adidas-search",
+    operation: "adidas_search",
+    path: "/v2/adidas/search",
+    methods: ["GET", "POST"],
+    summary: "Adidas Search",
+    description:
+      "Search adidas.fr by keyword and return product cards with the current selling price.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or an adidas.fr search URL.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description: "Store. fr is the French adidas.fr store.",
+        default: "fr",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, starting at 1. Overrides start on a search URL.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "aeromotors-product",
+    operation: "aeromotors_product",
+    path: "/v2/aeromotors/product",
+    methods: ["GET", "POST"],
+    summary: "Aeromotors Product",
+    description:
+      "One car part from aeromotors.fi. query is the full product URL. Prices stay in euros.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full aeromotors.fi product URL. Example: https://aeromotors.fi/tuote/2990402/80303-fae",
+        default: "https://aeromotors.fi/tuote/2990402/80303-fae",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed part. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "aeromotors-search",
+    operation: "aeromotors_search",
+    path: "/v2/aeromotors/search",
+    methods: ["GET", "POST"],
+    summary: "Aeromotors Search",
+    description:
+      "Car parts and accessories on aeromotors.fi. query is a parts keyword such as bosch, or a full search URL. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Parts keyword or an aeromotors.fi search URL. Example: bosch",
+        default: "bosch",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed parts. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "aida-search",
+    operation: "aida_search",
+    path: "/v2/aida/search",
+    methods: ["GET", "POST"],
+    summary: "AIDA Cruise Search",
+    description:
+      "Search AIDA cruises on aida.de. Returns dated departures with ship, ports, price in EUR, and pagination.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Optional. A finder URL on aida.de. Example: https://www.aida.de/finden?duration=1-5&sortCriteria=DepartureDate&sortDirection=Asc. Empty uses that short-cruise departure search.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Optional. Page number starting at 1. Replaces p on the finder URL. Defaults to 1.",
       },
       {
         name: "fields",
@@ -660,13 +1103,100 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "aljazeera-article",
+    operation: "aljazeera_article",
+    path: "/v2/aljazeera/article",
+    methods: ["GET", "POST"],
+    summary: "Al Jazeera Article",
+    description:
+      "Read one Al Jazeera story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Al Jazeera article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "aljazeera-search",
+    operation: "aljazeera_search",
+    path: "/v2/aljazeera/search",
+    methods: ["GET", "POST"],
+    summary: "Al Jazeera Search",
+    description:
+      "List Al Jazeera stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Al Jazeera URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "allegro-product",
     operation: "allegro_product",
     path: "/v2/allegro/product",
     methods: ["GET", "POST"],
     summary: "Allegro Product",
     description:
-      "Allegro Product API. Extract full product page data from allegro.pl by URL (/produkt/, /oferta/, /ogloszenie/). Browser rendering, 3 credits per call. Pair with Allegro Search (3 credits) for listing discovery.",
+      "Allegro Product API. Extract full product page data from allegro.pl by URL (/produkt/, /oferta/, /ogloszenie/). Browser rendering, 300 credits per call. Pair with Allegro Search (300 credits) for listing discovery.",
     params: [
       {
         name: "query",
@@ -707,7 +1237,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Allegro Search",
     description:
-      "Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. 3 credits per call.",
+      "Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination.",
     params: [
       {
         name: "query",
@@ -720,6 +1250,92 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description: "Page number for keyword searches (default 1).",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "almonitor-article",
+    operation: "almonitor_article",
+    path: "/v2/almonitor/article",
+    methods: ["GET", "POST"],
+    summary: "Al-Monitor Article",
+    description:
+      "Read one Al-Monitor story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Al-Monitor article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "almonitor-search",
+    operation: "almonitor_search",
+    path: "/v2/almonitor/search",
+    methods: ["GET", "POST"],
+    summary: "Al-Monitor Search",
+    description: "List Al-Monitor stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Al-Monitor URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -988,6 +1604,108 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "apotea-product",
+    operation: "apotea_product",
+    path: "/v2/apotea/product",
+    methods: ["GET", "POST"],
+    summary: "Apotea Product",
+    description:
+      "One product on apotea.se. query is the full product URL. Prices stay in SEK. Alvedon 500 mg 20 tablets is 34 kr, brand Alvedon, sku 5212, availability Fler än 100 st i lager.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full apotea.se product URL. Example: https://www.apotea.se/alvedon-filmdragerad-tablett-500-mg-20-st",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed product. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "apotea-search",
+    operation: "apotea_search",
+    path: "/v2/apotea/search",
+    methods: ["GET", "POST"],
+    summary: "Apotea Search",
+    description:
+      "Search apotea.se. query is a keyword such as alvedon, or a full search URL. Prices stay in SEK.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a full apotea.se search URL. Example: alvedon",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, starting at 1. Apotea renders one page, so page 2 is 404. Example: 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed listing. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "argenprop-property",
     operation: "argenprop_property",
     path: "/v2/argenprop/property",
@@ -1099,7 +1817,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Argos Product",
     description:
-      "Argos Product API: one UK product by id or URL. Browser rendering (2 credits).",
+      "Read one Argos UK product. Pass the numeric product id in query, or the product URL. You get the price in pounds, brand, rating, and images.",
     params: [
       {
         name: "query",
@@ -1111,7 +1829,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "return_page_source",
         type: "boolean",
         required: false,
-        description: "When true, return raw HTML.",
+        description: 'When true, return raw HTML as {"result": "..."}.',
       },
       {
         name: "fields",
@@ -1164,6 +1882,94 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description: 'When true, return raw HTML as {"result": "..."}.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "arstechnica-article",
+    operation: "arstechnica_article",
+    path: "/v2/arstechnica/article",
+    methods: ["GET", "POST"],
+    summary: "Ars Technica Article",
+    description:
+      "Read one Ars Technica story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Ars Technica article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "arstechnica-search",
+    operation: "arstechnica_search",
+    path: "/v2/arstechnica/search",
+    methods: ["GET", "POST"],
+    summary: "Ars Technica Search",
+    description:
+      "List Ars Technica stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Ars Technica URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -1279,6 +2085,211 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "asahi-article",
+    operation: "asahi_article",
+    path: "/v2/asahi/article",
+    methods: ["GET", "POST"],
+    summary: "The Asahi Shimbun Article",
+    description:
+      "Read one The Asahi Shimbun story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Asahi Shimbun article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "asahi-search",
+    operation: "asahi_search",
+    path: "/v2/asahi/search",
+    methods: ["GET", "POST"],
+    summary: "The Asahi Shimbun Search",
+    description:
+      "List The Asahi Shimbun stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Asahi Shimbun URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "asos-product",
+    operation: "asos_product",
+    path: "/v2/asos/product",
+    methods: ["GET", "POST"],
+    summary: "ASOS Product",
+    description:
+      "Read an ASOS product, including the selling price and sizes in stock.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "ASOS product URL (/prd/{id}) or a numeric product id.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Store used when query is a numeric id. fr (default), gb, uk, es, de, au, dk, it, nl, pl, us, se. A full URL keeps its own store.",
+        default: "fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "asos-search",
+    operation: "asos_search",
+    path: "/v2/asos/search",
+    methods: ["GET", "POST"],
+    summary: "ASOS Search",
+    description:
+      "Search ASOS by keyword and return product cards with the current selling price.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or an ASOS search URL.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Store. fr (default), es, de, au, dk, it, nl, pl, us, se. gb and uk are the UK store with no path prefix.",
+        default: "fr",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, starting at 1. Overrides the page already present in a search URL.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "auchan-product",
     operation: "auchan_product",
     path: "/v2/auchan/product",
@@ -1339,6 +2350,92 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description: "Page number for paginated search results.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "autoblog-article",
+    operation: "autoblog_article",
+    path: "/v2/autoblog/article",
+    methods: ["GET", "POST"],
+    summary: "Autoblog Article",
+    description:
+      "Read one Autoblog story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Autoblog article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "autoblog-search",
+    operation: "autoblog_search",
+    path: "/v2/autoblog/search",
+    methods: ["GET", "POST"],
+    summary: "Autoblog Search",
+    description: "List Autoblog stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Autoblog URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
         default: 1,
       },
       {
@@ -1434,7 +2531,6 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: true,
         description:
           "Required. pkw (passenger cars) or lkw (commercial). Must match the compatibility row.",
-        default: "pkw",
       },
       {
         name: "maker_name",
@@ -1723,7 +2819,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "AutoScout24 Ad",
     description:
-      "Read one AutoScout24 listing, including an inactive ad that still exposes the listing. Price, vehicle, seller, and location. (1 credit)",
+      "Read one AutoScout24 listing, including an inactive ad that still exposes the listing. Price, vehicle, seller, and location. (100 credits)",
     params: [
       {
         name: "query",
@@ -1764,7 +2860,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "AutoScout24 Search",
     description:
-      "Search AutoScout24 listings from a search URL. Each card has make, model, numeric price, mileage, and the listing URL. (1 credit)",
+      "Search AutoScout24 listings from a search URL. Each card has make, model, numeric price, mileage, and the listing URL. (100 credits)",
     params: [
       {
         name: "query",
@@ -1852,6 +2948,269 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "Full AutoTrader UK car search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bbc-article",
+    operation: "bbc_article",
+    path: "/v2/bbc/article",
+    methods: ["GET", "POST"],
+    summary: "BBC Article",
+    description:
+      "Read one BBC story: headline, byline, timestamps, topics, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "BBC article URL from search, for example https://www.bbc.com/news/articles/cmkgk17zkgqeo.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bbc-search",
+    operation: "bbc_search",
+    path: "/v2/bbc/search",
+    methods: ["GET", "POST"],
+    summary: "BBC Search",
+    description:
+      "List BBC News stories from the front page, a section URL, or a keyword search.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a BBC section URL, or empty for the BBC News front.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number for a keyword search. Starts at 1. Example: 2.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bellingcat-article",
+    operation: "bellingcat_article",
+    path: "/v2/bellingcat/article",
+    methods: ["GET", "POST"],
+    summary: "Bellingcat Article",
+    description:
+      "Read one Bellingcat story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Bellingcat article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bellingcat-search",
+    operation: "bellingcat_search",
+    path: "/v2/bellingcat/search",
+    methods: ["GET", "POST"],
+    summary: "Bellingcat Search",
+    description:
+      "List Bellingcat stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Bellingcat URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "benzinga-article",
+    operation: "benzinga_article",
+    path: "/v2/benzinga/article",
+    methods: ["GET", "POST"],
+    summary: "Benzinga Article",
+    description:
+      "Read one Benzinga story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Benzinga article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "benzinga-search",
+    operation: "benzinga_search",
+    path: "/v2/benzinga/search",
+    methods: ["GET", "POST"],
+    summary: "Benzinga Search",
+    description: "List Benzinga stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Benzinga URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -2047,6 +3406,172 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "betalist-search",
+    operation: "betalist_search",
+    path: "/v2/betalist/search",
+    methods: ["GET", "POST"],
+    summary: "BetaList Search",
+    description: "Search BetaList startups by keyword or open a listing page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A keyword or a BetaList listing URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "betalist-startup",
+    operation: "betalist_startup",
+    path: "/v2/betalist/startup",
+    methods: ["GET", "POST"],
+    summary: "BetaList Startup",
+    description:
+      "Get one BetaList startup, including its pitch, makers, and topics.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A BetaList startup slug or profile URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bfmtv-article",
+    operation: "bfmtv_article",
+    path: "/v2/bfmtv/article",
+    methods: ["GET", "POST"],
+    summary: "BFM Économie Article",
+    description:
+      "Read one BFM Économie story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "BFM Économie article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bfmtv-search",
+    operation: "bfmtv_search",
+    path: "/v2/bfmtv/search",
+    methods: ["GET", "POST"],
+    summary: "BFM Économie Search",
+    description: "List BFM Économie stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a BFM Économie URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "bhphotovideo-product",
     operation: "bhphotovideo_product",
     path: "/v2/bhphotovideo/product",
@@ -2147,6 +3672,294 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "bigmat-product",
+    operation: "bigmat_product",
+    path: "/v2/bigmat/product",
+    methods: ["GET", "POST"],
+    summary: "BigMat Product",
+    description:
+      "One BigMat product. query is the full product URL. The country is read from the host.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Full product URL on a BigMat country site",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Ignored when query is a URL. The country is read from the host.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML on crawled sites. Spain and Portugal return 400.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bigmat-search",
+    operation: "bigmat_search",
+    path: "/v2/bigmat/search",
+    methods: ["GET", "POST"],
+    summary: "BigMat Search",
+    description:
+      "Product search on the BigMat country sites. query is the keyword. region is fr, be, it, es, pt, or cz. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Product keyword. Example: ciment",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description: "fr, be, it, es, pt, or cz. Default fr.",
+        default: "fr",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, starting at 1. Spain and Portugal return 20 products per page and publish total_results.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML on crawled sites. Spain and Portugal return 400.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bild-article",
+    operation: "bild_article",
+    path: "/v2/bild/article",
+    methods: ["GET", "POST"],
+    summary: "Bild Article",
+    description:
+      "Read one Bild story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Bild article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bild-search",
+    operation: "bild_search",
+    path: "/v2/bild/search",
+    methods: ["GET", "POST"],
+    summary: "Bild Search",
+    description:
+      "List Bild stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Bild URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "billboard-article",
+    operation: "billboard_article",
+    path: "/v2/billboard/article",
+    methods: ["GET", "POST"],
+    summary: "Billboard Article",
+    description:
+      "Read one Billboard story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Billboard article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "billboard-search",
+    operation: "billboard_search",
+    path: "/v2/billboard/search",
+    methods: ["GET", "POST"],
+    summary: "Billboard Search",
+    description: "List Billboard stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Billboard URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "bing-search",
     operation: "bing_search",
     path: "/v2/bing/search",
@@ -2206,6 +4019,94 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "Two-letter ISO 3166-1 country code defining the country to search from.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "biopharmadive-article",
+    operation: "biopharmadive_article",
+    path: "/v2/biopharmadive/article",
+    methods: ["GET", "POST"],
+    summary: "BioPharma Dive Article",
+    description:
+      "Read one BioPharma Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "BioPharma Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "biopharmadive-search",
+    operation: "biopharmadive_search",
+    path: "/v2/biopharmadive/search",
+    methods: ["GET", "POST"],
+    summary: "BioPharma Dive Search",
+    description:
+      "List BioPharma Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a BioPharma Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -2349,6 +4250,380 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "bland-ad",
+    operation: "bland_ad",
+    path: "/v2/bland/ad",
+    methods: ["GET", "POST"],
+    summary: "Bland Ad",
+    description:
+      "One Bland ad. query is the full /til-solu/ URL from search. Prices stay in ISK.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full bland.is ad URL. Example: https://www.bland.is/til-solu/raftaeki/simar-og-fylgihlutir/iphone-17/5307471/",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed object",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bland-search",
+    operation: "bland_search",
+    path: "/v2/bland/search",
+    methods: ["GET", "POST"],
+    summary: "Bland Search",
+    description:
+      "Classified ads on bland.is. query is a keyword such as iphone, or a full search URL. page starts at 1. Prices stay in ISK.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a bland.is search URL. Example: iphone",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed object",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bleacherreport-article",
+    operation: "bleacherreport_article",
+    path: "/v2/bleacherreport/article",
+    methods: ["GET", "POST"],
+    summary: "Bleacher Report Article",
+    description:
+      "Read one Bleacher Report story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Bleacher Report article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bleacherreport-search",
+    operation: "bleacherreport_search",
+    path: "/v2/bleacherreport/search",
+    methods: ["GET", "POST"],
+    summary: "Bleacher Report Search",
+    description:
+      "List Bleacher Report stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Bleacher Report URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bleepingcomputer-article",
+    operation: "bleepingcomputer_article",
+    path: "/v2/bleepingcomputer/article",
+    methods: ["GET", "POST"],
+    summary: "BleepingComputer Article",
+    description:
+      "Read one BleepingComputer story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "BleepingComputer article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bleepingcomputer-search",
+    operation: "bleepingcomputer_search",
+    path: "/v2/bleepingcomputer/search",
+    methods: ["GET", "POST"],
+    summary: "BleepingComputer Search",
+    description:
+      "List BleepingComputer stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a BleepingComputer URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "blocket-ad",
+    operation: "blocket_ad",
+    path: "/v2/blocket/ad",
+    methods: ["GET", "POST"],
+    summary: "Blocket Ad",
+    description:
+      "One Blocket classified. query is the full ad URL from a search result.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full ad URL. Example: https://www.blocket.se/recommerce/forsale/item/28139555",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed ad",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "blocket-search",
+    operation: "blocket_search",
+    path: "/v2/blocket/search",
+    methods: ["GET", "POST"],
+    summary: "Blocket Search",
+    description:
+      "Blocket classifieds search. query is a keyword such as cykel, or a results URL. page starts at 1. Blocket Till salu, the general for-sale marketplace at /recommerce/forsale. Mobility, including cars, is not searched.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a full results URL. Example: cykel",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "bol-product",
     operation: "bol_product",
     path: "/v2/bol/product",
@@ -2436,6 +4711,833 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description: 'When true, return the raw HTML as {"result": "..."}.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-attraction-info",
+    operation: "booking_attraction_info",
+    path: "/v2/booking/attraction/info",
+    methods: ["GET", "POST"],
+    summary: "Booking Attraction Info",
+    description: "One Booking.com attraction page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. Attraction URL under /attractions/, not a search-results URL.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description: "Optional. Default USD.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-attraction-search",
+    operation: "booking_attraction_search",
+    path: "/v2/booking/attraction/search",
+    methods: ["GET", "POST"],
+    summary: "Booking Attraction Search",
+    description:
+      "Things to do on Booking.com for a city or an attractions search URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Required. City name or attractions search URL.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description: "Optional. Default USD.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-car-search",
+    operation: "booking_car_search",
+    path: "/v2/booking/car/search",
+    methods: ["GET", "POST"],
+    summary: "Booking Car Search",
+    description:
+      "Car rental city rates and suppliers from Booking.com cars pages.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. City name or a Booking cars URL. The value sent is the city or the page URL.",
+      },
+      {
+        name: "pick_up",
+        type: "string",
+        required: false,
+        description: "Optional. Send only together with drop_off.",
+      },
+      {
+        name: "drop_off",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Required only when pick_up is set, and it must be after pick_up.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description: "Optional. Default USD.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-destination-countries",
+    operation: "booking_destination_countries",
+    path: "/v2/booking/destination/countries",
+    methods: ["GET", "POST"],
+    summary: "Booking Countries",
+    description: "Booking.com country index with hotel counts.",
+    params: [
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-destination-info",
+    operation: "booking_destination_info",
+    path: "/v2/booking/destination/info",
+    methods: ["GET", "POST"],
+    summary: "Booking Destination",
+    description:
+      "Booking hub for a country, region, city, district, landmark or airport URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. Country, region, city, district, landmark or airport URL.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-flight-search",
+    operation: "booking_flight_search",
+    path: "/v2/booking/flight/search",
+    methods: ["GET", "POST"],
+    summary: "Booking Flight Search",
+    description:
+      "Flight offers for an IATA pair such as PAR-LON, or a Booking flights URL. On an IATA pair, dates are optional. A flights URL is fetched as-is and dates are not applied.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. IATA pair, or a Booking flights URL. The value sent is the code or the page URL, not an API URL.",
+      },
+      {
+        name: "depart",
+        type: "string",
+        required: false,
+        description:
+          "Optional. YYYY-MM-DD. Omit it: the route page still returns fares. If both dates are set, return_date must be after depart.",
+      },
+      {
+        name: "return_date",
+        type: "string",
+        required: false,
+        description:
+          "Optional. YYYY-MM-DD. Omit it for the route fares or a one-way hint. Must be after depart when both are set.",
+      },
+      {
+        name: "adults",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description: "Optional. Default USD.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-hotel-info",
+    operation: "booking_hotel_info",
+    path: "/v2/booking/hotel/info",
+    methods: ["GET", "POST"],
+    summary: "Booking Hotel Info",
+    description:
+      "Property page: description, facilities, coordinates and photos for a Booking hotel URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. Full https://www.booking.com/hotel/{country}/{slug} URL.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "check_in",
+        type: "string",
+        required: false,
+        description: "Optional. Send only together with check_out.",
+      },
+      {
+        name: "check_out",
+        type: "string",
+        required: false,
+        description: "Optional. Required only when check_in is set.",
+      },
+      {
+        name: "adults",
+        type: "number",
+        required: false,
+        description: "Optional. Default 2.",
+        default: 2,
+      },
+      {
+        name: "children",
+        type: "number",
+        required: false,
+        description: "Optional. Default 0.",
+        default: 0,
+      },
+      {
+        name: "children_ages",
+        type: "string",
+        required: false,
+        description: "Optional.",
+      },
+      {
+        name: "rooms",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description: "Optional. Default USD.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-hotel-reviews",
+    operation: "booking_hotel_reviews",
+    path: "/v2/booking/hotel/reviews",
+    methods: ["GET", "POST"],
+    summary: "Booking Hotel Reviews",
+    description:
+      "Guest comments for a Booking hotel URL. Featured reviews on the property page are used when the review list is not rendered.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Required. Hotel URL.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-hotel-search",
+    operation: "booking_hotel_search",
+    path: "/v2/booking/hotel/search",
+    methods: ["GET", "POST"],
+    summary: "Booking Hotel Search",
+    description:
+      "Search Booking.com stays by city name, or by a city, region, district, landmark, airport or search URL. A hotel page URL belongs on hotel info.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. City name such as Paris, or a Booking city or search URL. A hotel page URL belongs on hotel info.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "check_in",
+        type: "string",
+        required: false,
+        description:
+          "Optional. YYYY-MM-DD. Send it only together with check_out, otherwise the API returns 400.",
+      },
+      {
+        name: "check_out",
+        type: "string",
+        required: false,
+        description:
+          "Optional. YYYY-MM-DD. Required only when check_in is set, and it must be after check_in.",
+      },
+      {
+        name: "adults",
+        type: "number",
+        required: false,
+        description: "Optional. Default 2.",
+        default: 2,
+      },
+      {
+        name: "children",
+        type: "number",
+        required: false,
+        description: "Optional. Default 0.",
+        default: 0,
+      },
+      {
+        name: "children_ages",
+        type: "string",
+        required: false,
+        description:
+          "Optional. One age per child. If children is set and this is empty, each child is 8.",
+      },
+      {
+        name: "rooms",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb. Unknown code returns 400.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Default USD. Must be 3 letters or the API returns 400.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Default 1.",
+        default: 1,
+      },
+      {
+        name: "min_score",
+        type: "string",
+        required: false,
+        description: "Optional. 0 to 10.",
+      },
+      {
+        name: "stars",
+        type: "string",
+        required: false,
+        description: "Optional. 1-5 or any.",
+      },
+      {
+        name: "property_type",
+        type: "string",
+        required: false,
+        description:
+          "Optional. hotels, apartments, hostels, villas, resorts, holiday homes.",
+      },
+      {
+        name: "sort_by",
+        type: "string",
+        required: false,
+        description: "Optional. price, review_score, distance, class.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "booking-location-search",
+    operation: "booking_location_search",
+    path: "/v2/booking/location/search",
+    methods: ["GET", "POST"],
+    summary: "Booking Location Search",
+    description:
+      "Autocomplete a place name, or a Booking city URL such as https://www.booking.com/city/fr/paris.fr.html. The URL is read as the place name. return_page_source is not supported and returns 400.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. Place name or a Booking URL. A city URL is read as the place name.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default en-gb.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If lan…",
       },
       {
         name: "fields",
@@ -2565,6 +5667,179 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "boursier-article",
+    operation: "boursier_article",
+    path: "/v2/boursier/article",
+    methods: ["GET", "POST"],
+    summary: "Boursier.com Article",
+    description:
+      "Read one Boursier.com story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Boursier.com article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "boursier-search",
+    operation: "boursier_search",
+    path: "/v2/boursier/search",
+    methods: ["GET", "POST"],
+    summary: "Boursier.com Search",
+    description: "List Boursier.com stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Boursier.com URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "boursorama-article",
+    operation: "boursorama_article",
+    path: "/v2/boursorama/article",
+    methods: ["GET", "POST"],
+    summary: "Boursorama Article",
+    description:
+      "Read one Boursorama story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Boursorama article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "boursorama-search",
+    operation: "boursorama_search",
+    path: "/v2/boursorama/search",
+    methods: ["GET", "POST"],
+    summary: "Boursorama Search",
+    description: "List Boursorama stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Boursorama URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "brave-search",
     operation: "brave_search",
     path: "/v2/brave/search",
@@ -2588,18 +5863,297 @@ export const COMMANDS: readonly CommandDefinition[] = [
         default: 1,
       },
       {
-        name: "gl",
+        name: "fields",
         type: "string",
         required: false,
-        description: "Country code, for example us, fr, gb, de.",
-        default: "us",
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
       },
       {
-        name: "hl",
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "breakingdefense-article",
+    operation: "breakingdefense_article",
+    path: "/v2/breakingdefense/article",
+    methods: ["GET", "POST"],
+    summary: "Breaking Defense Article",
+    description:
+      "Read one Breaking Defense story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Breaking Defense article URL.",
+      },
+      {
+        name: "fields",
         type: "string",
         required: false,
-        description: "Language code, for example en, fr, de.",
-        default: "en",
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "breakingdefense-search",
+    operation: "breakingdefense_search",
+    path: "/v2/breakingdefense/search",
+    methods: ["GET", "POST"],
+    summary: "Breaking Defense Search",
+    description:
+      "List Breaking Defense stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Breaking Defense URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bricklink-product",
+    operation: "bricklink_product",
+    path: "/v2/bricklink/product",
+    methods: ["GET", "POST"],
+    summary: "BrickLink Product",
+    description: "Read one BrickLink catalog item.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Catalog URL or an item number such as 75192-1.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the catalog HTML instead of the parsed item.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "bricklink-search",
+    operation: "bricklink_search",
+    path: "/v2/bricklink/search",
+    methods: ["GET", "POST"],
+    summary: "BrickLink Search",
+    description: "Search the BrickLink catalog.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a BrickLink search URL.",
+      },
+      {
+        name: "item_type",
+        type: "string",
+        required: false,
+        description: "set, part, minifig, book, gear, instruction, or box.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+        default: 1,
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the fetched body instead of the parsed listing.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "brickwatch-search",
+    operation: "brickwatch_search",
+    path: "/v2/brickwatch/search",
+    methods: ["GET", "POST"],
+    summary: "Brickwatch Search",
+    description:
+      "Search Brickwatch France in English and return set cards with the current price.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or an en-FR Brickwatch search URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "brickwatch-set",
+    operation: "brickwatch_set",
+    path: "/v2/brickwatch/set",
+    methods: ["GET", "POST"],
+    summary: "Brickwatch Set",
+    description:
+      "Read a Brickwatch set, including the current price, the Lego retail price, and retailer offers.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "en-FR Brickwatch set URL.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed set.",
+        default: false,
       },
       {
         name: "fields",
@@ -2772,6 +6326,427 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description: "Page from 1. Sent as ?page= on the listing.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "businessinsider-article",
+    operation: "businessinsider_article",
+    path: "/v2/businessinsider/article",
+    methods: ["GET", "POST"],
+    summary: "Business Insider Article",
+    description:
+      "Read one Business Insider story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Business Insider article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "businessinsider-search",
+    operation: "businessinsider_search",
+    path: "/v2/businessinsider/search",
+    methods: ["GET", "POST"],
+    summary: "Business Insider Search",
+    description:
+      "List Business Insider stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Business Insider URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "canarymedia-article",
+    operation: "canarymedia_article",
+    path: "/v2/canarymedia/article",
+    methods: ["GET", "POST"],
+    summary: "Canary Media Article",
+    description:
+      "Read one Canary Media story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Canary Media article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "canarymedia-search",
+    operation: "canarymedia_search",
+    path: "/v2/canarymedia/search",
+    methods: ["GET", "POST"],
+    summary: "Canary Media Search",
+    description: "List Canary Media stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Canary Media URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "capital-article",
+    operation: "capital_article",
+    path: "/v2/capital/article",
+    methods: ["GET", "POST"],
+    summary: "Capital Article",
+    description:
+      "Read one Capital story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Capital article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "capital-search",
+    operation: "capital_search",
+    path: "/v2/capital/search",
+    methods: ["GET", "POST"],
+    summary: "Capital Search",
+    description: "List Capital stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Capital URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "capterra-reviews",
+    operation: "capterra_reviews",
+    path: "/v2/capterra/reviews",
+    methods: ["GET", "POST"],
+    summary: "Capterra Reviews",
+    description:
+      "Reviews for one Capterra product. query is the product URL, for example https://www.capterra.com/p/211559/Trello/, or the numeric product id. page starts at 1. Each result has title, date, reviewer_name, reviewer_role, reviewer_usage_durat…",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Product URL or numeric product id.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed reviews",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "capterra-search",
+    operation: "capterra_search",
+    path: "/v2/capterra/search",
+    methods: ["GET", "POST"],
+    summary: "Capterra Search",
+    description:
+      "Products listed in one Capterra category. query is the category slug, for example project-management-software, or the category URL. page starts at 1. Each result has product_id, name, url, reviews_url, logo, rating, review_count, rating_br…",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Category slug or category URL. Example: project-management-software",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "carnival-search",
+    operation: "carnival_search",
+    path: "/v2/carnival/search",
+    methods: ["GET", "POST"],
+    summary: "Carnival Search",
+    description:
+      "List Carnival cruise itineraries from the cruise search page: ship, ports, starting fare, and duration.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Carnival cruise search URL. Empty loads https://www.carnival.com/cruise-search. Filter query params such as dest and port are kept.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number. Only page 1 is a rendered document. A higher page returns 404.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, return the rendered HTML as {"result": "..."} instead of JSON.',
       },
       {
         name: "fields",
@@ -3022,6 +6997,179 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "cbsnews-article",
+    operation: "cbsnews_article",
+    path: "/v2/cbsnews/article",
+    methods: ["GET", "POST"],
+    summary: "CBS News Article",
+    description:
+      "Read one CBS News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CBS News article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cbsnews-search",
+    operation: "cbsnews_search",
+    path: "/v2/cbsnews/search",
+    methods: ["GET", "POST"],
+    summary: "CBS News Search",
+    description:
+      "List CBS News stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a CBS News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cbssports-article",
+    operation: "cbssports_article",
+    path: "/v2/cbssports/article",
+    methods: ["GET", "POST"],
+    summary: "CBS Sports Article",
+    description:
+      "Read one CBS Sports story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CBS Sports article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cbssports-search",
+    operation: "cbssports_search",
+    path: "/v2/cbssports/search",
+    methods: ["GET", "POST"],
+    summary: "CBS Sports Search",
+    description: "List CBS Sports stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a CBS Sports URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "cdiscount-product",
     operation: "cdiscount_product",
     path: "/v2/cdiscount/product",
@@ -3034,7 +7182,22 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "query",
         type: "string",
         required: true,
-        description: "Full Cdiscount product page URL.",
+        description:
+          "Cdiscount product page URL, a dp.aspx?sku= URL, or the sku itself.",
+      },
+      {
+        name: "name",
+        type: "string",
+        required: false,
+        description:
+          "Short product name used in the Cdiscount sku, such as geb. Sent with ean.",
+      },
+      {
+        name: "ean",
+        type: "string",
+        required: false,
+        description:
+          "EAN barcode. With name, the scraper calls https://www.cdiscount.com/dp.aspx?sku={name}{ean}.",
       },
       {
         name: "fields",
@@ -3144,6 +7307,68 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "celebritycruises-search",
+    operation: "celebritycruises_search",
+    path: "/v2/celebritycruises/search",
+    methods: ["GET", "POST"],
+    summary: "Celebrity Cruises Search",
+    description:
+      "Search Celebrity Cruises sailings from a listing URL or a search filter. locale selects the market. Each sailing includes the ship, nights, departure port, ports of call, and the average price per person.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A Celebrity Cruises listing URL, or a filter such as destination:CARIB. Empty returns 400. A URL on another host returns 400. A keyword such as Bahamas keeps only cards whose title, ship, departure p…",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Result page. The listing renders the first batch, so 1 is the only page that returns sailings. Any other positive page returns 404. Zero or a negative value returns 400.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Market for the listing. en_US is the United States listing and the default. en_AU, en_CA, en_GB, en_IE, and nl_NL switch country and currency on www.celebritycruises.com. An unknown value returns 400…",
+        default: "en_US",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the rendered HTML instead of the parsed sailings.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "centris-property",
     operation: "centris_property",
     path: "/v2/centris/property",
@@ -3212,6 +7437,264 @@ export const COMMANDS: readonly CommandDefinition[] = [
         description:
           "Results language when query is a place name. Default is en.",
         default: "en",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cfnewsimmo-article",
+    operation: "cfnewsimmo_article",
+    path: "/v2/cfnewsimmo/article",
+    methods: ["GET", "POST"],
+    summary: "CFNEWS Immo Article",
+    description:
+      "Read one CFNEWS Immo story: headline, section, byline, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CFNEWS Immo article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cfnewsimmo-search",
+    operation: "cfnewsimmo_search",
+    path: "/v2/cfnewsimmo/search",
+    methods: ["GET", "POST"],
+    summary: "CFNEWS Immo Search",
+    description: "List CFNEWS Immo stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword or a CFNEWS Immo URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cfodive-article",
+    operation: "cfodive_article",
+    path: "/v2/cfodive/article",
+    methods: ["GET", "POST"],
+    summary: "CFO Dive Article",
+    description:
+      "Read one CFO Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CFO Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cfodive-search",
+    operation: "cfodive_search",
+    path: "/v2/cfodive/search",
+    methods: ["GET", "POST"],
+    summary: "CFO Dive Search",
+    description: "List CFO Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a CFO Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "challenges-article",
+    operation: "challenges_article",
+    path: "/v2/challenges/article",
+    methods: ["GET", "POST"],
+    summary: "Challenges Article",
+    description:
+      "Read one Challenges story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Challenges article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "challenges-search",
+    operation: "challenges_search",
+    path: "/v2/challenges/search",
+    methods: ["GET", "POST"],
+    summary: "Challenges Search",
+    description: "List Challenges stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Challenges URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -3356,6 +7839,329 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "chrono24-product",
+    operation: "chrono24_product",
+    path: "/v2/chrono24/product",
+    methods: ["GET", "POST"],
+    summary: "Chrono24 Product",
+    description: "Read a Chrono24 listing.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Chrono24 listing URL containing --id.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the rendered HTML instead of the parsed listing.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "chrono24-search",
+    operation: "chrono24_search",
+    path: "/v2/chrono24/search",
+    methods: ["GET", "POST"],
+    summary: "Chrono24 Search",
+    description: "Search Chrono24 listings by keyword and watch filters.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page, starting at 1.",
+        default: 1,
+      },
+      {
+        name: "page_size",
+        type: "number",
+        required: false,
+        description: "30, 60, or 120.",
+        default: 60,
+      },
+      {
+        name: "sort_by",
+        type: "string",
+        required: false,
+        description: "relevance, price_asc, price_desc, age_desc, or age_asc.",
+        default: "relevance",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description: "USD, EUR, or GBP.",
+        default: "USD",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Chrono24 locale, for example en_US or fr_FR.",
+        default: "en_US",
+      },
+      {
+        name: "max_age_in_days",
+        type: "number",
+        required: false,
+        description: "Maximum listing age in days. 0 means no limit.",
+        default: 0,
+      },
+      {
+        name: "manufacturer",
+        type: "string",
+        required: false,
+        description: "Brand label or id. Comma-separated for several.",
+      },
+      {
+        name: "model",
+        type: "string",
+        required: false,
+        description: "Model label or id. Submariner sends ids 1 and 838.",
+      },
+      {
+        name: "reference_number",
+        type: "string",
+        required: false,
+        description: "Reference added to the keyword.",
+      },
+      {
+        name: "case_material",
+        type: "string",
+        required: false,
+        description: "Case material label or id.",
+      },
+      {
+        name: "case_diameter",
+        type: "string",
+        required: false,
+        description: "Case diameter label or id.",
+      },
+      {
+        name: "dial_color",
+        type: "string",
+        required: false,
+        description: "Dial color label or id.",
+      },
+      {
+        name: "bracelet_material",
+        type: "string",
+        required: false,
+        description: "Bracelet material label or id.",
+      },
+      {
+        name: "bracelet_color",
+        type: "string",
+        required: false,
+        description: "Bracelet color label or id.",
+      },
+      {
+        name: "clasp_material",
+        type: "string",
+        required: false,
+        description: "Clasp material label or id.",
+      },
+      {
+        name: "styles",
+        type: "string",
+        required: false,
+        description: "Style label or id.",
+      },
+      {
+        name: "other_attributes",
+        type: "string",
+        required: false,
+        description: "Other attribute label or id.",
+      },
+      {
+        name: "specials",
+        type: "string",
+        required: false,
+        description: "Specials label or id.",
+      },
+      {
+        name: "used_or_new",
+        type: "string",
+        required: false,
+        description: "used or new, or the Chrono24 id.",
+      },
+      {
+        name: "year",
+        type: "string",
+        required: false,
+        description: "Year, or several years separated by commas.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description: "Seller country code or label.",
+      },
+      {
+        name: "price_from",
+        type: "string",
+        required: false,
+        description: "Minimum price in the selected currency.",
+      },
+      {
+        name: "price_to",
+        type: "string",
+        required: false,
+        description: "Maximum price in the selected currency.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the rendered HTML instead of the parsed object.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "clarin-article",
+    operation: "clarin_article",
+    path: "/v2/clarin/article",
+    methods: ["GET", "POST"],
+    summary: "Clarín Article",
+    description:
+      "Read one Clarín story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Clarín article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "clarin-search",
+    operation: "clarin_search",
+    path: "/v2/clarin/search",
+    methods: ["GET", "POST"],
+    summary: "Clarín Search",
+    description:
+      "List Clarín stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Clarín URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "clearedjobs-job",
     operation: "clearedjobs_job",
     path: "/v2/clearedjobs/job",
@@ -3418,6 +8224,439 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "Optional. Only page 1 is available. Example: 1. page=2 returns 404. pagination.next is always null.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "climatehome-article",
+    operation: "climatehome_article",
+    path: "/v2/climatehome/article",
+    methods: ["GET", "POST"],
+    summary: "Climate Home News Article",
+    description:
+      "Read one Climate Home News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Climate Home News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "climatehome-search",
+    operation: "climatehome_search",
+    path: "/v2/climatehome/search",
+    methods: ["GET", "POST"],
+    summary: "Climate Home News Search",
+    description:
+      "List Climate Home News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Climate Home News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cna-article",
+    operation: "cna_article",
+    path: "/v2/cna/article",
+    methods: ["GET", "POST"],
+    summary: "CNA Article",
+    description:
+      "Read one CNA story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CNA article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cna-search",
+    operation: "cna_search",
+    path: "/v2/cna/search",
+    methods: ["GET", "POST"],
+    summary: "CNA Search",
+    description:
+      "List CNA stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a CNA URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cnbc-article",
+    operation: "cnbc_article",
+    path: "/v2/cnbc/article",
+    methods: ["GET", "POST"],
+    summary: "CNBC Article",
+    description:
+      "Read one CNBC story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CNBC article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cnbc-search",
+    operation: "cnbc_search",
+    path: "/v2/cnbc/search",
+    methods: ["GET", "POST"],
+    summary: "CNBC Search",
+    description: "List CNBC stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a CNBC URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cnn-article",
+    operation: "cnn_article",
+    path: "/v2/cnn/article",
+    methods: ["GET", "POST"],
+    summary: "CNN Article",
+    description:
+      "Read one CNN story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CNN article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cnn-search",
+    operation: "cnn_search",
+    path: "/v2/cnn/search",
+    methods: ["GET", "POST"],
+    summary: "CNN Search",
+    description:
+      "List CNN stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a CNN URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cointelegraph-article",
+    operation: "cointelegraph_article",
+    path: "/v2/cointelegraph/article",
+    methods: ["GET", "POST"],
+    summary: "Cointelegraph Article",
+    description: "Read one Cointelegraph story.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Cointelegraph article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cointelegraph-search",
+    operation: "cointelegraph_search",
+    path: "/v2/cointelegraph/search",
+    methods: ["GET", "POST"],
+    summary: "Cointelegraph Search",
+    description: "List Cointelegraph stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword or a Cointelegraph URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -3584,6 +8823,107 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "coolshop-product",
+    operation: "coolshop_product",
+    path: "/v2/coolshop/product",
+    methods: ["GET", "POST"],
+    summary: "Coolshop Product",
+    description:
+      "One product on www.coolshop.is, the Iceland shop. query is the full product URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full coolshop.is product URL. Example: https://www.coolshop.is/vara/lego-lego-iconic-festive-gingerbread-house-40809/23T87K/",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "coolshop-search",
+    operation: "coolshop_search",
+    path: "/v2/coolshop/search",
+    methods: ["GET", "POST"],
+    summary: "Coolshop Search",
+    description:
+      "Product search on www.coolshop.is, the Iceland shop. query is keywords such as lego, or a full search URL. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product keywords or a coolshop.is search URL. Example: lego",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, starting at 1. The shop returns the first screen. Example: 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "copart-lot",
     operation: "copart_lot",
     path: "/v2/copart/lot",
@@ -3671,6 +9011,156 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           'When true, return the raw HTML page source as {"result": "..."} instead of structured JSON. Defaults to false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "corriere-article",
+    operation: "corriere_article",
+    path: "/v2/corriere/article",
+    methods: ["GET", "POST"],
+    summary: "Corriere della Sera Article",
+    description:
+      "Read one Corriere della Sera story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Corriere della Sera article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "corriere-search",
+    operation: "corriere_search",
+    path: "/v2/corriere/search",
+    methods: ["GET", "POST"],
+    summary: "Corriere della Sera Search",
+    description:
+      "List Corriere della Sera stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Corriere della Sera URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "costacrociere-search",
+    operation: "costacrociere_search",
+    path: "/v2/costacrociere/search",
+    methods: ["GET", "POST"],
+    summary: "Costa Crociere Search",
+    description:
+      "Search Costa Crociere sailings for one market. A port keyword prefers the embark port. Each sailing includes the ship, dates, ports, and the public per-person price in that market's currency.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Optional. A keyword such as Savona or Southampton, or a listing URL on costacrociere.it. A port name prefers the embark port. If that market has no departure from the port, the match can be a call. T…",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Market index. One of de_AT, de_DE, en_GB, en_US, es_ES, fr_FR, it_IT, nl_NL. Default it_IT.",
+        default: "it_IT",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, starting at 1. Each page has 20 sailings. Below 1 returns 400. Past the last page returns 404.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the index payload instead of the parsed sailings.",
       },
       {
         name: "fields",
@@ -3786,6 +9276,174 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           'When true, return the raw HTML page source as {"result": "..."} instead of structured JSON. Defaults to false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "courthousenews-article",
+    operation: "courthousenews_article",
+    path: "/v2/courthousenews/article",
+    methods: ["GET", "POST"],
+    summary: "Courthouse News Article",
+    description:
+      "Read one Courthouse News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Courthouse News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "courthousenews-search",
+    operation: "courthousenews_search",
+    path: "/v2/courthousenews/search",
+    methods: ["GET", "POST"],
+    summary: "Courthouse News Search",
+    description:
+      "List Courthouse News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Courthouse News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "craigslist-ad",
+    operation: "craigslist_ad",
+    path: "/v2/craigslist/ad",
+    methods: ["GET", "POST"],
+    summary: "Craigslist Ad",
+    description:
+      "Read one Craigslist ad, including its price, location, posted time, description, and images.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Craigslist ad URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "craigslist-search",
+    operation: "craigslist_search",
+    path: "/v2/craigslist/search",
+    methods: ["GET", "POST"],
+    summary: "Craigslist Search",
+    description:
+      "List Craigslist ads on a city board. A keyword opens the New York for-sale board. A full Craigslist URL is used as given.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Craigslist search URL.",
       },
       {
         name: "fields",
@@ -3956,7 +9614,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description: "Filter funding rounds announced within the last N days.",
-        default: 1,
+        default: 0,
       },
       {
         name: "investment_type",
@@ -4173,6 +9831,541 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "cyberscoop-article",
+    operation: "cyberscoop_article",
+    path: "/v2/cyberscoop/article",
+    methods: ["GET", "POST"],
+    summary: "CyberScoop Article",
+    description:
+      "Read one CyberScoop story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "CyberScoop article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cyberscoop-search",
+    operation: "cyberscoop_search",
+    path: "/v2/cyberscoop/search",
+    methods: ["GET", "POST"],
+    summary: "CyberScoop Search",
+    description: "List CyberScoop stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a CyberScoop URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cybersecuritydive-article",
+    operation: "cybersecuritydive_article",
+    path: "/v2/cybersecuritydive/article",
+    methods: ["GET", "POST"],
+    summary: "Cybersecurity Dive Article",
+    description:
+      "Read one Cybersecurity Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Cybersecurity Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "cybersecuritydive-search",
+    operation: "cybersecuritydive_search",
+    path: "/v2/cybersecuritydive/search",
+    methods: ["GET", "POST"],
+    summary: "Cybersecurity Dive Search",
+    description:
+      "List Cybersecurity Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Cybersecurity Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "daft-property",
+    operation: "daft_property",
+    path: "/v2/daft/property",
+    methods: ["GET", "POST"],
+    summary: "Daft Property",
+    description:
+      "One daft.ie property. query is the full property URL, the url field from a search result. The object adds description, images, seller_phone, shortcode, and state to the search card.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full daft.ie property URL, the url field from a search result",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed property",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "daft-search",
+    operation: "daft_search",
+    path: "/v2/daft/search",
+    methods: ["GET", "POST"],
+    summary: "Daft Search",
+    description:
+      "Property listings on daft.ie. query is a location slug such as ireland or dublin, or a full results URL. section is sale, rent, share, new, commercial_sale, or commercial_rent. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Location slug or a daft.ie results URL. Example: dublin",
+      },
+      {
+        name: "section",
+        type: "string",
+        required: false,
+        description:
+          "sale, rent, share, new, commercial_sale, or commercial_rent. Default sale. Ignored when query is a URL.",
+        default: "sale",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dailydev-post",
+    operation: "dailydev_post",
+    path: "/v2/dailydev/post",
+    methods: ["GET", "POST"],
+    summary: "daily.dev Post",
+    description: "Fetch one public daily.dev post by URL, slug, or id.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A daily.dev post URL, slug, or id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dailydev-search",
+    operation: "dailydev_search",
+    path: "/v2/dailydev/search",
+    methods: ["GET", "POST"],
+    summary: "daily.dev Search",
+    description:
+      "Search public daily.dev posts by keyword or by a tag, source, or squad URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A keyword or a daily.dev tag, source, or squad URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dailymaverick-article",
+    operation: "dailymaverick_article",
+    path: "/v2/dailymaverick/article",
+    methods: ["GET", "POST"],
+    summary: "Daily Maverick Article",
+    description:
+      "Read one Daily Maverick story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Daily Maverick article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dailymaverick-search",
+    operation: "dailymaverick_search",
+    path: "/v2/dailymaverick/search",
+    methods: ["GET", "POST"],
+    summary: "Daily Maverick Search",
+    description:
+      "List Daily Maverick stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Daily Maverick URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "darkreading-article",
+    operation: "darkreading_article",
+    path: "/v2/darkreading/article",
+    methods: ["GET", "POST"],
+    summary: "Dark Reading Article",
+    description:
+      "Read one Dark Reading story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Dark Reading article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "darkreading-search",
+    operation: "darkreading_search",
+    path: "/v2/darkreading/search",
+    methods: ["GET", "POST"],
+    summary: "Dark Reading Search",
+    description: "List Dark Reading stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Dark Reading URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "darty-product",
     operation: "darty_product",
     path: "/v2/darty/product",
@@ -4267,8 +10460,273 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["POST"],
     summary: "Dataset Linkedin Company",
     description:
-      "Query the LinkedIn company dataset with Elasticsearch Query DSL. Filter by name, domain, industry, headcount, and country. POST-only, 1 credit per row returned.",
+      "Query the LinkedIn company dataset with Elasticsearch Query DSL. Filter by name, domain, industry, headcount, and country. POST-only, 100 credits per row returned.",
     params: [
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dba-ad",
+    operation: "dba_ad",
+    path: "/v2/dba/ad",
+    methods: ["GET", "POST"],
+    summary: "DBA Ad",
+    description:
+      "One DBA classified. query is the full ad URL from a search result.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full ad URL. Example: https://www.dba.dk/recommerce/forsale/item/26892479",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed ad",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dba-search",
+    operation: "dba_search",
+    path: "/v2/dba/search",
+    methods: ["GET", "POST"],
+    summary: "DBA Search",
+    description:
+      "DBA classifieds search. query is a keyword such as cykel, or a results URL. page starts at 1. DBA Markedspladsen, the general classifieds marketplace. Vehicle sections under /mobility are not searched.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a full results URL. Example: cykel",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "deadline-article",
+    operation: "deadline_article",
+    path: "/v2/deadline/article",
+    methods: ["GET", "POST"],
+    summary: "Deadline Article",
+    description:
+      "Read one Deadline story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Deadline article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "deadline-search",
+    operation: "deadline_search",
+    path: "/v2/deadline/search",
+    methods: ["GET", "POST"],
+    summary: "Deadline Search",
+    description: "List Deadline stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Deadline URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dealseek-deal",
+    operation: "dealseek_deal",
+    path: "/v2/dealseek/deal",
+    methods: ["GET", "POST"],
+    summary: "DealSeek Deal",
+    description:
+      "Fetch one DealSeek deal as a flat object, with the current price and the date the offer stays valid when the page publishes it.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Deal URL or ASIN.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dealseek-search",
+    operation: "dealseek_search",
+    path: "/v2/dealseek/search",
+    methods: ["GET", "POST"],
+    summary: "DealSeek Search",
+    description:
+      "List current DealSeek deals for a keyword or a listing URL, with the price printed on each card.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a DealSeek listing URL.",
+      },
       {
         name: "fields",
         type: "string",
@@ -4410,6 +10868,869 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "decrypt-article",
+    operation: "decrypt_article",
+    path: "/v2/decrypt/article",
+    methods: ["GET", "POST"],
+    summary: "Decrypt Article",
+    description:
+      "Read one Decrypt story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Decrypt article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "decrypt-search",
+    operation: "decrypt_search",
+    path: "/v2/decrypt/search",
+    methods: ["GET", "POST"],
+    summary: "Decrypt Search",
+    description: "List Decrypt stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Decrypt URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "defensenews-article",
+    operation: "defensenews_article",
+    path: "/v2/defensenews/article",
+    methods: ["GET", "POST"],
+    summary: "Defense News Article",
+    description:
+      "Read one Defense News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Defense News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "defensenews-search",
+    operation: "defensenews_search",
+    path: "/v2/defensenews/search",
+    methods: ["GET", "POST"],
+    summary: "Defense News Search",
+    description: "List Defense News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Defense News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "democracynow-article",
+    operation: "democracynow_article",
+    path: "/v2/democracynow/article",
+    methods: ["GET", "POST"],
+    summary: "Democracy Now Article",
+    description:
+      "Read one Democracy Now story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Democracy Now article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "democracynow-search",
+    operation: "democracynow_search",
+    path: "/v2/democracynow/search",
+    methods: ["GET", "POST"],
+    summary: "Democracy Now Search",
+    description: "List Democracy Now stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Democracy Now URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "depop-product",
+    operation: "depop_product",
+    path: "/v2/depop/product",
+    methods: ["GET", "POST"],
+    summary: "Depop Product",
+    description: "Read a Depop listing: price, condition, and seller.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A depop.com /products/{slug}/ URL.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "depop-search",
+    operation: "depop_search",
+    path: "/v2/depop/search",
+    methods: ["GET", "POST"],
+    summary: "Depop Search",
+    description:
+      "Search Depop listings. country selects the page location and the card currency.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a depop.com search URL.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Location: au, ca, de, fr, gb, ie, it, nz, or us. Default fr.",
+        default: "fr",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Only page 1 is served. A higher page returns 400.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed cards.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "despegar-ad",
+    operation: "despegar_ad",
+    path: "/v2/despegar/ad",
+    methods: ["GET", "POST"],
+    summary: "Despegar Hotel Ad",
+    description:
+      "One Despegar hotel from its detail URL. review_score and review_count come from the hotel record.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Required. Full Despegar detail URL.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default es-AR. Aliases: es, en, pt, ar.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Three letters, for example ARS. Used only when the page does not show a currency.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter site code, for example ar. A full URL in query is left unchanged.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "despegar-flight-search",
+    operation: "despegar_flight_search",
+    path: "/v2/despegar/flight/search",
+    methods: ["GET", "POST"],
+    summary: "Despegar Flight Search",
+    description:
+      "Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https://www.despegar.com.ar/vuelos/bue/mad/. Dates are checked but do not change the route page. A URL in query is fetched as-is.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "IATA pair, city pair, or a Despegar flights URL. The value sent is the code or the page URL.",
+      },
+      {
+        name: "depart",
+        type: "string",
+        required: false,
+        description:
+          "Optional. YYYY-MM-DD, today or later. Checked only. The fares still come from the route page. A past date returns 400.",
+      },
+      {
+        name: "return_date",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Send it only together with depart. It must be after depart. It does not switch the page to a dated shop search.",
+      },
+      {
+        name: "adults",
+        type: "number",
+        required: false,
+        description:
+          "Optional. Must be at least 1. The route page does not filter by passenger count.",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description: "Optional. Default es-AR. Aliases: es, en, pt, ar.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Three letters. Used when a fare card does not show a currency. Fallback USD.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "despegar-hotel-rooms",
+    operation: "despegar_hotel_rooms",
+    path: "/v2/despegar/hotel/rooms",
+    methods: ["GET", "POST"],
+    summary: "Despegar Room Offers",
+    description:
+      "Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks th…",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. Despegar detail URL, or the numeric hotel id. The value sent is the URL or the id, not an API URL.",
+      },
+      {
+        name: "check_in",
+        type: "string",
+        required: false,
+        description:
+          "Required when query is a hotel id. YYYY-MM-DD, today or later. Send it with check_out.",
+      },
+      {
+        name: "check_out",
+        type: "string",
+        required: false,
+        description:
+          "Required when query is a hotel id. YYYY-MM-DD, after check_in.",
+      },
+      {
+        name: "adults",
+        type: "number",
+        required: false,
+        description:
+          "Optional. Default 2. Used when query is a hotel id. The detail URL already contains the occupancy.",
+        default: 2,
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter site code, for example ar. It does not change the proxy and does not rewrite a detail URL. When query is only a hotel id, ar uses despegar.com.ar and mx uses despegar.com.mx. Any…",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "despegar-location-search",
+    operation: "despegar_location_search",
+    path: "/v2/despegar/location/search",
+    methods: ["GET", "POST"],
+    summary: "Despegar Location Search",
+    description:
+      "Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is…",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. Place name, or a Despegar results URL. The value sent is the name or the page URL, not an API URL. A results URL is reduced to the place id in the path. A detail URL with only a hotel numbe…",
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the…",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "despegar-search",
+    operation: "despegar_search",
+    path: "/v2/despegar/search",
+    methods: ["GET", "POST"],
+    summary: "Despegar Hotel Search",
+    description:
+      "Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up…",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. City name, or a Despegar accommodations URL. The value sent is the city or the page URL, not an API URL.",
+      },
+      {
+        name: "check_in",
+        type: "string",
+        required: false,
+        description:
+          "Optional. YYYY-MM-DD, today or later. Send it only together with check_out.",
+      },
+      {
+        name: "check_out",
+        type: "string",
+        required: false,
+        description: "Optional. Must be after check_in when both are set.",
+      },
+      {
+        name: "adults",
+        type: "number",
+        required: false,
+        description: "Optional. Default 2. Must be at least 1.",
+        default: 2,
+      },
+      {
+        name: "children",
+        type: "number",
+        required: false,
+        description: "Optional. Default 0.",
+        default: 0,
+      },
+      {
+        name: "children_ages",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Comma-separated ages, one per child. If children is set and this is empty, each child is 8.",
+      },
+      {
+        name: "stars",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Keep hotels whose star count is exactly this value: 1, 2, 3, 4 or 5. Empty keeps every hotel on the page.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Three letters, for example ARS. Used only when the card does not show a currency. It is not added to the URL. Prices on despegar.com.ar are usually ARS.",
+      },
+      {
+        name: "sort_by",
+        type: "string",
+        required: false,
+        description:
+          "Optional. price, review_score, or rating. Empty keeps the page order. Other values are ignored.",
+      },
+      {
+        name: "max_results",
+        type: "number",
+        required: false,
+        description:
+          "Optional. Keep only the first N hotels of this page. Empty returns the full page, up to 21. There is no default of 20.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Optional. Page number. Despegar returns up to 21 hotels per page. Default 1.",
+        default: 1,
+      },
+      {
+        name: "language",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400. If set, it wins over the locale implied by country.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned.',
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "devhunt-product",
+    operation: "devhunt_product",
+    path: "/v2/devhunt/product",
+    methods: ["GET", "POST"],
+    summary: "Devhunt Product",
+    description: "Fetch one DevHunt tool from its URL or slug.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A DevHunt tool URL or slug.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "devhunt-search",
+    operation: "devhunt_search",
+    path: "/v2/devhunt/search",
+    methods: ["GET", "POST"],
+    summary: "Devhunt Search",
+    description:
+      "List DevHunt tools from the homepage, a category URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A keyword, the DevHunt homepage, or a /tools/{category} URL. Page belongs on the URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "digikey-product",
     operation: "digikey_product",
     path: "/v2/digikey/product",
@@ -4489,6 +11810,53 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           'When true, return rendered HTML as {"result": "..."} instead of JSON. Defaults to false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "dior-product",
+    operation: "dior_product",
+    path: "/v2/dior/product",
+    methods: ["GET", "POST"],
+    summary: "Dior Product",
+    description: "Read a Dior product page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Dior product URL on dior.com containing /products/. The locale is in the path.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the rendered HTML instead of the parsed product.",
+        default: false,
       },
       {
         name: "fields",
@@ -4886,6 +12254,86 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "donedeal-ad",
+    operation: "donedeal_ad",
+    path: "/v2/donedeal/ad",
+    methods: ["GET", "POST"],
+    summary: "DoneDeal Ad",
+    description:
+      "Read one DoneDeal ad, including its price, location, date, description, images, and seller.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "DoneDeal ad URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "donedeal-search",
+    operation: "donedeal_search",
+    path: "/v2/donedeal/search",
+    methods: ["GET", "POST"],
+    summary: "DoneDeal Search",
+    description:
+      "List DoneDeal classifieds for a keyword or a search URL, with price, location, and the date the page publishes.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a DoneDeal search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "duckduckgo-search",
     operation: "duckduckgo_search",
     path: "/v2/duckduckgo/search",
@@ -4945,13 +12393,101 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "e360-article",
+    operation: "e360_article",
+    path: "/v2/e360/article",
+    methods: ["GET", "POST"],
+    summary: "Yale Environment 360 Article",
+    description:
+      "Read one Yale Environment 360 story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Yale Environment 360 article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "e360-search",
+    operation: "e360_search",
+    path: "/v2/e360/search",
+    methods: ["GET", "POST"],
+    summary: "Yale Environment 360 Search",
+    description:
+      "List Yale Environment 360 stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Yale Environment 360 URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "ebay-product",
     operation: "ebay_product",
     path: "/v2/ebay/product",
     methods: ["GET", "POST"],
     summary: "eBay Product",
     description:
-      "eBay Product API: one listing on a supported eBay site, by URL or item id (3 credits).",
+      "eBay Product API: one listing on a supported eBay site, by URL or item id (300 credits).",
     params: [
       {
         name: "query",
@@ -4997,7 +12533,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "eBay Search",
     description:
-      "eBay Search API: search listings on supported eBay sites. Returns price, seller, and pagination (3 credits).",
+      "eBay Search API: search listings on supported eBay sites. Returns price, seller, and pagination (300 credits).",
     params: [
       {
         name: "query",
@@ -5152,7 +12688,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "E.Leclerc Product",
     description:
-      "Read one E.Leclerc product by EAN or product URL. Pass store_id to get that store's price and stock. Another store returns a different price and stock.",
+      "Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404.",
     params: [
       {
         name: "query",
@@ -5165,7 +12701,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: false,
         description:
-          "E.Leclerc store sign code. This selects that store's price and stock.",
+          "E.Leclerc store sign code. This selects that store's drive and click-and-collect price and stock, not the shelf price.",
       },
       {
         name: "fields",
@@ -5199,7 +12735,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "E.Leclerc Search",
     description:
-      "Search for products on E.Leclerc by keyword with optional store-specific filtering and pagination.",
+      "Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint.",
     params: [
       {
         name: "query",
@@ -5211,7 +12747,8 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "store_id",
         type: "string",
         required: false,
-        description: "ID of a specific E.Leclerc store to search in.",
+        description:
+          "E.Leclerc store sign code. It biases search toward that store.",
       },
       {
         name: "page",
@@ -5259,6 +12796,477 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "Search term or EAN to get product suggestions for.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "electrek-article",
+    operation: "electrek_article",
+    path: "/v2/electrek/article",
+    methods: ["GET", "POST"],
+    summary: "Electrek Article",
+    description:
+      "Read one Electrek story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Electrek article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "electrek-search",
+    operation: "electrek_search",
+    path: "/v2/electrek/search",
+    methods: ["GET", "POST"],
+    summary: "Electrek Search",
+    description:
+      "List Electrek stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Electrek URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elkjop-product",
+    operation: "elkjop_product",
+    path: "/v2/elkjop/product",
+    methods: ["GET", "POST"],
+    summary: "Elkjop Product",
+    description:
+      "Product detail from Elgiganten Denmark, Elgiganten Sweden, or Elkjøp Norway. query is the full product URL. The price stays in DKK, SEK, or NOK.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full product URL on elgiganten.dk, elgiganten.se, or elkjop.no. Default is empty, which is rejected. Example: https://www.elgiganten.dk/product/mobil-tablet-smartwatch/mobiltelefon/samsung-galaxy-a57…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed product. Default false. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elkjop-search",
+    operation: "elkjop_search",
+    path: "/v2/elkjop/search",
+    methods: ["GET", "POST"],
+    summary: "Elkjop Search",
+    description:
+      "Search Elgiganten Denmark, Elgiganten Sweden, or Elkjøp Norway. query is a product keyword such as hovedtelefoner, or a full search URL. region is dk, se, or no and defaults to dk. page starts at 1. Prices stay in DKK, SEK, or NOK.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product keyword, or a full search URL on elgiganten.dk, elgiganten.se, or elkjop.no. Default is empty, which is rejected. Example: hovedtelefoner",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Shop region when query is a keyword: dk, se, or no. Default dk. A full URL selects its own shop. Example: dk",
+        default: "dk",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Results page, starting at 1. Default is the first page, or the page already present in a search URL. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed results. Default false. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elko-product",
+    operation: "elko_product",
+    path: "/v2/elko/product",
+    methods: ["GET", "POST"],
+    summary: "Elko Product",
+    description: "One product on elko.is. query is the full product URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full elko.is product URL. Example: https://elko.is/vorur/apple-airpods-pro-3-406385/MFHP4ZMA",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elko-search",
+    operation: "elko_search",
+    path: "/v2/elko/search",
+    methods: ["GET", "POST"],
+    summary: "Elko Search",
+    description:
+      "Product search on elko.is. query is keywords such as iphone, or a full search URL. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product keywords or an elko.is search URL. Example: iphone",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elmundo-article",
+    operation: "elmundo_article",
+    path: "/v2/elmundo/article",
+    methods: ["GET", "POST"],
+    summary: "El Mundo Article",
+    description:
+      "Read one El Mundo story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "El Mundo article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elmundo-search",
+    operation: "elmundo_search",
+    path: "/v2/elmundo/search",
+    methods: ["GET", "POST"],
+    summary: "El Mundo Search",
+    description:
+      "List El Mundo stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a El Mundo URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elpais-article",
+    operation: "elpais_article",
+    path: "/v2/elpais/article",
+    methods: ["GET", "POST"],
+    summary: "El País Article",
+    description:
+      "Read one El País story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "El País article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "elpais-search",
+    operation: "elpais_search",
+    path: "/v2/elpais/search",
+    methods: ["GET", "POST"],
+    summary: "El País Search",
+    description:
+      "List El País stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a El País URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -5421,13 +13429,584 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "endclothing-product",
+    operation: "endclothing_product",
+    path: "/v2/endclothing/product",
+    methods: ["GET", "POST"],
+    summary: "END. Clothing Product",
+    description:
+      "Read an END. Clothing product, including the selling price shown on the page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Product URL or handle.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Path prefix used when query is a handle. gb is the default. A full URL keeps its own path.",
+        default: "gb",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "endclothing-search",
+    operation: "endclothing_search",
+    path: "/v2/endclothing/search",
+    methods: ["GET", "POST"],
+    summary: "END. Clothing Search",
+    description:
+      "Search END. Clothing and return product cards with the shelf price.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or an END search URL with a locale prefix.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Path prefix. gb is the default. en-gb is accepted as gb. A full URL keeps its own prefix.",
+        default: "gb",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "endpoints-article",
+    operation: "endpoints_article",
+    path: "/v2/endpoints/article",
+    methods: ["GET", "POST"],
+    summary: "Endpoints News Article",
+    description:
+      "Read one Endpoints News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Endpoints News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "endpoints-search",
+    operation: "endpoints_search",
+    path: "/v2/endpoints/search",
+    methods: ["GET", "POST"],
+    summary: "Endpoints News Search",
+    description:
+      "List Endpoints News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Endpoints News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "epicgames-product",
+    operation: "epicgames_product",
+    path: "/v2/epicgames/product",
+    methods: ["GET", "POST"],
+    summary: "Epic Games Product",
+    description:
+      "Get an Epic Games Store game from its URL or slug, including the price shown on the page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Game slug or an Epic Games Store product URL.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Store path. en-US (default) or fr. A full store URL keeps its own locale.",
+        default: "en-US",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed game.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "epicgames-search",
+    operation: "epicgames_search",
+    path: "/v2/epicgames/search",
+    methods: ["GET", "POST"],
+    summary: "Epic Games Search",
+    description:
+      "Search the Epic Games Store by keyword and return game cards with the price shown on the page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or an Epic Games Store browse URL.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Store path. en-US (default) or fr. A full store URL keeps its own locale.",
+        default: "en-US",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "etsy-listing",
+    operation: "etsy_listing",
+    path: "/v2/etsy/listing",
+    methods: ["GET", "POST"],
+    summary: "Etsy Listing",
+    description: "Retrieve one Etsy listing by URL or listing id.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Etsy listing URL or numeric listing id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "etsy-search",
+    operation: "etsy_search",
+    path: "/v2/etsy/search",
+    methods: ["GET", "POST"],
+    summary: "Etsy Search",
+    description: "Search Etsy listings by keyword, search URL, or shop URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword, Etsy search URL, or shop URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "eurogamer-article",
+    operation: "eurogamer_article",
+    path: "/v2/eurogamer/article",
+    methods: ["GET", "POST"],
+    summary: "Eurogamer Article",
+    description:
+      "Read one Eurogamer story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Eurogamer article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "eurogamer-search",
+    operation: "eurogamer_search",
+    path: "/v2/eurogamer/search",
+    methods: ["GET", "POST"],
+    summary: "Eurogamer Search",
+    description: "List Eurogamer stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Eurogamer URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "euronews-article",
+    operation: "euronews_article",
+    path: "/v2/euronews/article",
+    methods: ["GET", "POST"],
+    summary: "Euronews Article",
+    description:
+      "Read one Euronews story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Euronews article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "euronews-search",
+    operation: "euronews_search",
+    path: "/v2/euronews/search",
+    methods: ["GET", "POST"],
+    summary: "Euronews Search",
+    description:
+      "List Euronews stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Euronews URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "europages-company",
     operation: "europages_company",
     path: "/v2/europages/company",
     methods: ["GET", "POST"],
     summary: "Europages Company",
     description:
-      "Europages company profile with address, supplier type and the products listed on the page (1 credit).",
+      "Europages company profile with address, supplier type and the products listed on the page (100 credits).",
     params: [
       {
         name: "query",
@@ -5475,7 +14054,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Europages Search",
     description:
-      "Search Europages suppliers by keyword or category URL. Returns company cards and pagination (1 credit).",
+      "Search Europages suppliers by keyword or category URL. Returns company cards and pagination (100 credits).",
     params: [
       {
         name: "query",
@@ -5530,7 +14109,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Eventbrite Event",
     description:
-      "Get one Eventbrite event by detail URL or numeric id: venue, organizer, schedule, and description (1 credit).",
+      "Get one Eventbrite event by detail URL or numeric id: venue, organizer, schedule, and description (100 credits).",
     params: [
       {
         name: "query",
@@ -5578,7 +14157,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Eventbrite Search",
     description:
-      "Search Eventbrite events by keyword or paste a city/category URL. Returns event cards and pagination (1 credit).",
+      "Search Eventbrite events by keyword or paste a city/category URL. Returns event cards and pagination (100 credits).",
     params: [
       {
         name: "query",
@@ -5894,10 +14473,454 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "fastcompany-article",
+    operation: "fastcompany_article",
+    path: "/v2/fastcompany/article",
+    methods: ["GET", "POST"],
+    summary: "Fast Company Article",
+    description:
+      "Read one Fast Company story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Fast Company article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fastcompany-search",
+    operation: "fastcompany_search",
+    path: "/v2/fastcompany/search",
+    methods: ["GET", "POST"],
+    summary: "Fast Company Search",
+    description: "List Fast Company stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Fast Company URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "faz-article",
+    operation: "faz_article",
+    path: "/v2/faz/article",
+    methods: ["GET", "POST"],
+    summary: "Frankfurter Allgemeine Article",
+    description:
+      "Read one Frankfurter Allgemeine story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Frankfurter Allgemeine article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "faz-search",
+    operation: "faz_search",
+    path: "/v2/faz/search",
+    methods: ["GET", "POST"],
+    summary: "Frankfurter Allgemeine Search",
+    description:
+      "List Frankfurter Allgemeine stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Frankfurter Allgemeine URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fazier-product",
+    operation: "fazier_product",
+    path: "/v2/fazier/product",
+    methods: ["GET", "POST"],
+    summary: "Fazier Product",
+    description:
+      "Get one Fazier launch, including its pitch, makers, and product URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A Fazier launch slug or product URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fazier-search",
+    operation: "fazier_search",
+    path: "/v2/fazier/search",
+    methods: ["GET", "POST"],
+    summary: "Fazier Search",
+    description:
+      "List Fazier product launches for a day, a week, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A keyword, a date, or a Fazier listing URL. daily, today, yesterday, and weekly select a launch board.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "feedback",
+    operation: "feedback",
+    path: "/v2/feedback",
+    methods: ["POST"],
+    summary: "Send feedback",
+    description:
+      "Tell the Piloterr team about a problem or a need you met with this API: an error, wrong or missing data, docs that do not match the API, friction, or a missing feature.",
+    params: [
+      {
+        name: "message",
+        type: "string",
+        required: true,
+        description:
+          "What happened, what you expected instead, and how to reproduce it. Plain text.",
+      },
+      {
+        name: "title",
+        type: "string",
+        required: false,
+        description:
+          "A one-line summary. Defaults to the message's first line.",
+      },
+      {
+        name: "category",
+        type: "string",
+        required: false,
+        description:
+          "bug: an error or a crash; wrong_data / missing_data: the answer is wrong or incomplete; docs_mismatch: the API does not do what the docs say; friction: it works but is hard to use; feature_request: s…",
+        enum: [
+          "bug",
+          "wrong_data",
+          "missing_data",
+          "docs_mismatch",
+          "friction",
+          "feature_request",
+          "other",
+        ],
+        default: "other",
+      },
+      {
+        name: "severity",
+        type: "string",
+        required: false,
+        description:
+          "How much it blocks you: critical, you cannot work at all; high, a main task fails; medium, a workaround exists; low, a detail.",
+        enum: ["low", "medium", "high", "critical"],
+        default: "medium",
+      },
+      {
+        name: "endpoint",
+        type: "string",
+        required: false,
+        description:
+          "The API path concerned, e.g. /v2/google/search. The query string is dropped.",
+      },
+      {
+        name: "request_id",
+        type: "string",
+        required: false,
+        description: "The id of a failed call or job, when you have one.",
+      },
+      {
+        name: "agent",
+        type: "object",
+        required: false,
+        description: "Who is reporting: your name, vendor, version and model.",
+      },
+      {
+        name: "evidence",
+        type: "array",
+        required: false,
+        description:
+          "What you saw: the HTTP answer, the request you sent, a log, the steps to reproduce. Secrets are removed before it is stored.",
+        items: "object",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fiercepharma-article",
+    operation: "fiercepharma_article",
+    path: "/v2/fiercepharma/article",
+    methods: ["GET", "POST"],
+    summary: "Fierce Pharma Article",
+    description:
+      "Read one Fierce Pharma story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Fierce Pharma article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fiercepharma-search",
+    operation: "fiercepharma_search",
+    path: "/v2/fiercepharma/search",
+    methods: ["GET", "POST"],
+    summary: "Fierce Pharma Search",
+    description: "List Fierce Pharma stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Fierce Pharma URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "finder-chewy-products",
     operation: "finder_chewy_products",
     path: "/v2/finder/chewy-products",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Chewy Products Finder",
     description:
       "Find Chewy product URLs by product name, ID, or any combination of filters to use in product detail and rendering API calls.",
@@ -5995,7 +15018,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-eleclerc-stores",
     operation: "finder_eleclerc_stores",
     path: "/v2/finder/eleclerc-stores",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Eleclerc Stores Finder",
     description:
       "Search Eleclerc stores by name or city to retrieve contact details, opening hours, and geolocation.",
@@ -6036,7 +15059,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-google-countries",
     operation: "finder_google_countries",
     path: "/v2/finder/google-countries",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Google Countries Finder",
     description:
       "Search the list of Google-supported countries by name or country code to use in Google Search API requests.",
@@ -6077,7 +15100,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-google-languages",
     operation: "finder_google_languages",
     path: "/v2/finder/google-languages",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Google Languages Finder",
     description:
       "Search the list of Google-supported languages by name to retrieve language codes for use in Google Search API requests.",
@@ -6118,7 +15141,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-google-locations",
     operation: "finder_google_locations",
     path: "/v2/finder/google-locations",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Google Locations Finder",
     description:
       "Search Google-supported locations by name to retrieve location IDs and GPS coordinates for geo-targeted search API calls.",
@@ -6159,7 +15182,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-leroymerlin-products",
     operation: "finder_leroymerlin_products",
     path: "/v2/finder/leroymerlin-products",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Leroy Merlin Products Finder",
     description:
       "Find Leroy Merlin product URLs by product name, ID, or any combination of filters to use in product detail and rendering API calls.",
@@ -6257,7 +15280,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-leroymerlin-stores",
     operation: "finder_leroymerlin_stores",
     path: "/v2/finder/leroymerlin-stores",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Leroy Merlin Stores Finder",
     description:
       "Search Leroy Merlin stores by name, city or postal code to retrieve their store ID, slug, address and store locator URL.",
@@ -6298,7 +15321,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-linkedin-industries",
     operation: "finder_linkedin_industries",
     path: "/v2/finder/linkedin-industries",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "LinkedIn Industries Finder",
     description:
       "Search LinkedIn industry taxonomy to retrieve industry IDs and hierarchies for use in LinkedIn API calls and data enrichment.",
@@ -6339,7 +15362,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     command: "finder-mrbricolage-stores",
     operation: "finder_mrbricolage_stores",
     path: "/v2/finder/mrbricolage-stores",
-    methods: ["GET", "POST"],
+    methods: ["GET"],
     summary: "Mr.Bricolage Stores Finder",
     description:
       "Search Mr.Bricolage stores by name, city or postal code to retrieve their store ID, slug, contact information and geolocation.",
@@ -6350,6 +15373,105 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: true,
         description:
           "Filters Mr.Bricolage stores based on a search string. The search is non-case-sensitive and matches store names, cities and postal codes.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "finn-ad",
+    operation: "finn_ad",
+    path: "/v2/finn/ad",
+    methods: ["GET", "POST"],
+    summary: "FINN Torget Ad",
+    description:
+      "One FINN Torget classified. query is the full ad URL from a search result.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full ad URL. Example: https://www.finn.no/recommerce/forsale/item/417198901",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed ad",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "finn-search",
+    operation: "finn_search",
+    path: "/v2/finn/search",
+    methods: ["GET", "POST"],
+    summary: "FINN Torget Search",
+    description:
+      "FINN Torget classifieds search. query is a keyword such as sykkel, or a results URL. page starts at 1. FINN Torget only, the marketplace of private ads at /recommerce/forsale. FINN Bil, jobs, and real estate are not searched.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a full results URL. Example: sykkel",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
       },
       {
         name: "fields",
@@ -6431,6 +15553,85 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "A Fiverr search URL for gigs.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "flipkart-product",
+    operation: "flipkart_product",
+    path: "/v2/flipkart/product",
+    methods: ["GET", "POST"],
+    summary: "Flipkart Product",
+    description:
+      "Read one Flipkart product page, including price, highlights, and reviews.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Flipkart product URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "flipkart-search",
+    operation: "flipkart_search",
+    path: "/v2/flipkart/search",
+    methods: ["GET", "POST"],
+    summary: "Flipkart Search",
+    description: "List Flipkart products from a keyword or a search URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Flipkart search URL.",
       },
       {
         name: "fields",
@@ -6561,13 +15762,408 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "folha-article",
+    operation: "folha_article",
+    path: "/v2/folha/article",
+    methods: ["GET", "POST"],
+    summary: "Folha de S.Paulo Article",
+    description:
+      "Read one Folha de S.Paulo story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Folha de S.Paulo article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "folha-search",
+    operation: "folha_search",
+    path: "/v2/folha/search",
+    methods: ["GET", "POST"],
+    summary: "Folha de S.Paulo Search",
+    description:
+      "List Folha de S.Paulo stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Folha de S.Paulo URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "forbes-article",
+    operation: "forbes_article",
+    path: "/v2/forbes/article",
+    methods: ["GET", "POST"],
+    summary: "Forbes Article",
+    description:
+      "Read one Forbes story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Forbes article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "forbes-search",
+    operation: "forbes_search",
+    path: "/v2/forbes/search",
+    methods: ["GET", "POST"],
+    summary: "Forbes Search",
+    description: "List Forbes stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Forbes URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "foreignpolicy-article",
+    operation: "foreignpolicy_article",
+    path: "/v2/foreignpolicy/article",
+    methods: ["GET", "POST"],
+    summary: "Foreign Policy Article",
+    description:
+      "Read one Foreign Policy story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Foreign Policy article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "foreignpolicy-search",
+    operation: "foreignpolicy_search",
+    path: "/v2/foreignpolicy/search",
+    methods: ["GET", "POST"],
+    summary: "Foreign Policy Search",
+    description:
+      "List Foreign Policy stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Foreign Policy URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "forever21-product",
+    operation: "forever21_product",
+    path: "/v2/forever21/product",
+    methods: ["GET", "POST"],
+    summary: "Forever 21 Product",
+    description: "Read a Forever 21 product by handle or URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product handle, for example 01409115, or a forever21.com product URL.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the Shopify JSON instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fortune-article",
+    operation: "fortune_article",
+    path: "/v2/fortune/article",
+    methods: ["GET", "POST"],
+    summary: "Fortune Article",
+    description:
+      "Read one Fortune story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Fortune article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fortune-search",
+    operation: "fortune_search",
+    path: "/v2/fortune/search",
+    methods: ["GET", "POST"],
+    summary: "Fortune Search",
+    description: "List Fortune stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Fortune URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "fotocasa-ad",
     operation: "fotocasa_ad",
     path: "/v2/fotocasa/ad",
     methods: ["GET", "POST"],
     summary: "Fotocasa Property Ad",
     description:
-      "Get a full Fotocasa listing by URL: price, features, coordinates, energy certificate, images, and agency (browser rendering, 2 credits).",
+      "Get a full Fotocasa listing by URL: price, features, coordinates, energy certificate, images, and agency (browser rendering, 200 credits).",
     params: [
       {
         name: "query",
@@ -6608,7 +16204,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Fotocasa Property Search",
     description:
-      "Search Fotocasa listings by city or search URL. Returns prices, rooms, area, coordinates, and agency data via browser rendering (2 credits).",
+      "Search Fotocasa listings by city or search URL. Returns prices, rooms, area, coordinates, and agency data via browser rendering (200 credits).",
     params: [
       {
         name: "query",
@@ -6628,6 +16224,267 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description: "Page number (1-based). Default: 1. Page 2 maps to /l/2.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "foxnews-article",
+    operation: "foxnews_article",
+    path: "/v2/foxnews/article",
+    methods: ["GET", "POST"],
+    summary: "Fox News Article",
+    description:
+      "Read one Fox News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Fox News article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "foxnews-search",
+    operation: "foxnews_search",
+    path: "/v2/foxnews/search",
+    methods: ["GET", "POST"],
+    summary: "Fox News Search",
+    description:
+      "List Fox News stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Fox News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "france24-article",
+    operation: "france24_article",
+    path: "/v2/france24/article",
+    methods: ["GET", "POST"],
+    summary: "France 24 Article",
+    description:
+      "Read one France 24 story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "France 24 article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "france24-search",
+    operation: "france24_search",
+    path: "/v2/france24/search",
+    methods: ["GET", "POST"],
+    summary: "France 24 Search",
+    description:
+      "List France 24 stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a France 24 URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "franceinfo-article",
+    operation: "franceinfo_article",
+    path: "/v2/franceinfo/article",
+    methods: ["GET", "POST"],
+    summary: "France Info Article",
+    description:
+      "Read one France Info story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "France Info article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "franceinfo-search",
+    operation: "franceinfo_search",
+    path: "/v2/franceinfo/search",
+    methods: ["GET", "POST"],
+    summary: "France Info Search",
+    description:
+      "List France Info stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a France Info URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
         default: 1,
       },
       {
@@ -6738,6 +16595,93 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "freightwaves-article",
+    operation: "freightwaves_article",
+    path: "/v2/freightwaves/article",
+    methods: ["GET", "POST"],
+    summary: "FreightWaves Article",
+    description:
+      "Read one FreightWaves story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "FreightWaves article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "freightwaves-search",
+    operation: "freightwaves_search",
+    path: "/v2/freightwaves/search",
+    methods: ["GET", "POST"],
+    summary: "FreightWaves Search",
+    description: "List FreightWaves stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a FreightWaves URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "fressnapf-product",
     operation: "fressnapf_product",
     path: "/v2/fressnapf/product",
@@ -6811,6 +16755,107 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "When true, return the raw HTML. The string false stays false.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fromjapan-auction",
+    operation: "fromjapan_auction",
+    path: "/v2/fromjapan/auction",
+    methods: ["GET", "POST"],
+    summary: "From Japan Auction",
+    description:
+      "Retrieve one From Japan Yahoo auction, including the yen price, photos, and the translated title for the selected language.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A From Japan Yahoo auction URL, or the auction id.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Language when query is only an id. A URL already selects the language.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "fromjapan-search",
+    operation: "fromjapan_search",
+    path: "/v2/fromjapan/search",
+    methods: ["GET", "POST"],
+    summary: "From Japan Search",
+    description:
+      "Search From Japan across Yahoo auctions and Japanese shops, and return titles, yen prices, and the language of the storefront.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A keyword or a From Japan search URL. The URL keeps its filters and language.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Language storefront for a bare keyword. A URL already selects the language.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. The first page is 1.",
       },
       {
         name: "fields",
@@ -6985,6 +17030,92 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "gamekult-article",
+    operation: "gamekult_article",
+    path: "/v2/gamekult/article",
+    methods: ["GET", "POST"],
+    summary: "Gamekult Article",
+    description:
+      "Read one Gamekult story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Gamekult article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "gamekult-search",
+    operation: "gamekult_search",
+    path: "/v2/gamekult/search",
+    methods: ["GET", "POST"],
+    summary: "Gamekult Search",
+    description: "List Gamekult stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Gamekult URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "github-user-info",
     operation: "github_user_info",
     path: "/v2/github/user/info",
@@ -7031,13 +17162,13 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Glassdoor Company Info",
     description:
-      "Get one Glassdoor company profile by URL or employer id (2 credits).",
+      "Get one Glassdoor company profile by URL or employer id (200 credits).",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
-        description: "Company URL or employer id.\\n\\nExample:\\n\\n 1692882",
+        description: "Company URL or employer id.",
       },
       {
         name: "domain",
@@ -7078,14 +17209,13 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Glassdoor Company Search",
     description:
-      "Search Glassdoor employers by keyword across country sites (2 credits).",
+      "Search Glassdoor employers by keyword across country sites (200 credits).",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
-        description:
-          "Employer keyword, or a full Glassdoor autocomplete URL.\\n\\nExample:\\n\\n airbus",
+        description: "Employer keyword, or a full Glassdoor autocomplete URL.",
       },
       {
         name: "domain",
@@ -7125,14 +17255,13 @@ export const COMMANDS: readonly CommandDefinition[] = [
     path: "/v2/glassdoor/job/info",
     methods: ["GET", "POST"],
     summary: "Glassdoor Job Info",
-    description: "Get one Glassdoor job listing by URL or jl id (2 credits).",
+    description: "Get one Glassdoor job listing by URL or jl id.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
-        description:
-          "Job listing URL or jl id.\\n\\nExample:\\n\\n 1010283388161",
+        description: "Job listing URL or jl id.",
       },
       {
         name: "domain",
@@ -7173,7 +17302,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Glassdoor Job Search",
     description:
-      "Search Glassdoor jobs by keyword or SEO URL, with domain and filters (2 credits).",
+      "Search Glassdoor jobs by keyword or SEO URL, with domain and filters (200 credits).",
     params: [
       {
         name: "query",
@@ -7205,6 +17334,384 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description: "When true, set remoteWorkType=1.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "globeandmail-article",
+    operation: "globeandmail_article",
+    path: "/v2/globeandmail/article",
+    methods: ["GET", "POST"],
+    summary: "The Globe and Mail Article",
+    description:
+      "Read one The Globe and Mail story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Globe and Mail article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "globeandmail-search",
+    operation: "globeandmail_search",
+    path: "/v2/globeandmail/search",
+    methods: ["GET", "POST"],
+    summary: "The Globe and Mail Search",
+    description:
+      "List The Globe and Mail stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Globe and Mail URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "globest-article",
+    operation: "globest_article",
+    path: "/v2/globest/article",
+    methods: ["GET", "POST"],
+    summary: "GlobeSt Article",
+    description:
+      "Read one GlobeSt story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "GlobeSt article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "globest-search",
+    operation: "globest_search",
+    path: "/v2/globest/search",
+    methods: ["GET", "POST"],
+    summary: "GlobeSt Search",
+    description: "List GlobeSt stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a GlobeSt URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "goat-prices",
+    operation: "goat_prices",
+    path: "/v2/goat/prices",
+    methods: ["GET", "POST"],
+    summary: "GOAT Prices",
+    description: "Read GOAT size prices for US, France, or the UK.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Numeric GOAT product id, a slug, or a goat.com product URL.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "US, FR, or GB. GOAT still returns USD; the amount changes with the country.",
+        default: "US",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the buy-bar JSON instead of the parsed sizes.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "goat-product",
+    operation: "goat_product",
+    path: "/v2/goat/product",
+    methods: ["GET", "POST"],
+    summary: "GOAT Product",
+    description: "Read a GOAT product.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "GOAT slug, or a goat.com product URL. The locale is the first path segment, for example /en-us/ or /fr-fr/.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the Next.js product JSON instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "goat-search",
+    operation: "goat_search",
+    path: "/v2/goat/search",
+    methods: ["GET", "POST"],
+    summary: "GOAT Search",
+    description: "Search GOAT products.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Search text, for example jordan.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the suggestion JSON instead of the parsed cards.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "goat-trends",
+    operation: "goat_trends",
+    path: "/v2/goat/trends",
+    methods: ["GET", "POST"],
+    summary: "GOAT Trends",
+    description: "List trending GOAT products.",
+    params: [
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Each page has 24 products.",
+        default: 1,
+      },
+      {
+        name: "sort_by",
+        type: "string",
+        required: false,
+        description:
+          "popular, relevance, recent, or release_date. recent and release_date keep footwear only.",
+        default: "popular",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the search JSON instead of the parsed cards.",
+        default: false,
       },
       {
         name: "fields",
@@ -8133,7 +18640,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Google Ads Transparency Ad",
     description:
-      "Get one Google Ads Transparency creative by URL: dates, impressions, platforms, regions, and the text read from the preview image (2 credits).",
+      "Get one Google Ads Transparency creative by URL: dates, impressions, platforms, regions, and the text read from the preview image (200 credits).",
     params: [
       {
         name: "query",
@@ -8179,7 +18686,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Google Ads Transparency Search",
     description:
-      "Search the Google Ads Transparency Center by domain, advertiser, region, format, platform, and date. Returns creative cards and pagination (2 credits).",
+      "Search the Google Ads Transparency Center by domain, advertiser, region, format, platform, and date. Returns creative cards and pagination (200 credits).",
     params: [
       {
         name: "query",
@@ -8497,6 +19004,179 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "grist-article",
+    operation: "grist_article",
+    path: "/v2/grist/article",
+    methods: ["GET", "POST"],
+    summary: "Grist Article",
+    description:
+      "Read one Grist story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Grist article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "grist-search",
+    operation: "grist_search",
+    path: "/v2/grist/search",
+    methods: ["GET", "POST"],
+    summary: "Grist Search",
+    description: "List Grist stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Grist URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "grocerydive-article",
+    operation: "grocerydive_article",
+    path: "/v2/grocerydive/article",
+    methods: ["GET", "POST"],
+    summary: "Grocery Dive Article",
+    description:
+      "Read one Grocery Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Grocery Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "grocerydive-search",
+    operation: "grocerydive_search",
+    path: "/v2/grocerydive/search",
+    methods: ["GET", "POST"],
+    summary: "Grocery Dive Search",
+    description: "List Grocery Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Grocery Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "gsaelibrary-contract",
     operation: "gsaelibrary_contract",
     path: "/v2/gsaelibrary/contract",
@@ -8552,6 +19232,827 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: true,
         description:
           "Required. A keyword, or a full search URL on gsaelibrary.gsa.gov. The URL must contain searchResults.do or searchText=.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "guloggratis-ad",
+    operation: "guloggratis_ad",
+    path: "/v2/guloggratis/ad",
+    methods: ["GET", "POST"],
+    summary: "Guloggratis Ad",
+    description:
+      "One Guloggratis classified. query is the full ad URL from a search result.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full ad URL. Example: https://www.guloggratis.dk/annonce/725ecc01-5d7b-4020-b9fb-c3c0de7126f7/dame-cykel",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed ad",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "guloggratis-search",
+    operation: "guloggratis_search",
+    path: "/v2/guloggratis/search",
+    methods: ["GET", "POST"],
+    summary: "Guloggratis Search",
+    description:
+      "Guloggratis classifieds search. query is a keyword such as cykel, or a results URL. page starts at 1. Guloggratis, the Danish classifieds board. A keyword opens /s/q-{keyword}/.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a full results URL. Example: cykel",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "gumtree-ad",
+    operation: "gumtree_ad",
+    path: "/v2/gumtree/ad",
+    methods: ["GET", "POST"],
+    summary: "Gumtree Ad",
+    description:
+      "Read one Gumtree ad, including price, location, condition, and the published time.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Gumtree ad URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "gumtree-search",
+    operation: "gumtree_search",
+    path: "/v2/gumtree/search",
+    methods: ["GET", "POST"],
+    summary: "Gumtree Search",
+    description:
+      "List Gumtree classifieds for a keyword or a search URL, with price and location.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Gumtree search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "haaretz-article",
+    operation: "haaretz_article",
+    path: "/v2/haaretz/article",
+    methods: ["GET", "POST"],
+    summary: "Haaretz Article",
+    description:
+      "Read one Haaretz story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Haaretz article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "haaretz-search",
+    operation: "haaretz_search",
+    path: "/v2/haaretz/search",
+    methods: ["GET", "POST"],
+    summary: "Haaretz Search",
+    description:
+      "List Haaretz stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Haaretz URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hackernews-item",
+    operation: "hackernews_item",
+    path: "/v2/hackernews/item",
+    methods: ["GET", "POST"],
+    summary: "Hacker News Item",
+    description:
+      "Fetch one Hacker News story or comment by numeric id or item URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. A numeric item id, or a news.ycombinator.com item URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hackernews-search",
+    operation: "hackernews_search",
+    path: "/v2/hackernews/search",
+    methods: ["GET", "POST"],
+    summary: "Hacker News Search",
+    description:
+      "Search Hacker News stories by keyword, or read the front page at news.ycombinator.com.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. A keyword, the Hacker News front page, or an hn.algolia.com search URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Optional. Page number starting at 1. Defaults to 1.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hackernews-user",
+    operation: "hackernews_user",
+    path: "/v2/hackernews/user",
+    methods: ["GET", "POST"],
+    summary: "Hacker News User",
+    description: "Fetch one Hacker News profile by username or profile URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. A username, or a news.ycombinator.com user URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "healthcaredive-article",
+    operation: "healthcaredive_article",
+    path: "/v2/healthcaredive/article",
+    methods: ["GET", "POST"],
+    summary: "Healthcare Dive Article",
+    description:
+      "Read one Healthcare Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Healthcare Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "healthcaredive-search",
+    operation: "healthcaredive_search",
+    path: "/v2/healthcaredive/search",
+    methods: ["GET", "POST"],
+    summary: "Healthcare Dive Search",
+    description:
+      "List Healthcare Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Healthcare Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hermes-product",
+    operation: "hermes_product",
+    path: "/v2/hermes/product",
+    methods: ["GET", "POST"],
+    summary: "Hermès Product",
+    description: "Read a Hermès product page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Hermès product URL on hermes.com containing /product/. The locale is in the path.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hindustantimes-article",
+    operation: "hindustantimes_article",
+    path: "/v2/hindustantimes/article",
+    methods: ["GET", "POST"],
+    summary: "Hindustan Times Article",
+    description:
+      "Read one Hindustan Times story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Hindustan Times article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hindustantimes-search",
+    operation: "hindustantimes_search",
+    path: "/v2/hindustantimes/search",
+    methods: ["GET", "POST"],
+    summary: "Hindustan Times Search",
+    description:
+      "List Hindustan Times stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Hindustan Times URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hm-product",
+    operation: "hm_product",
+    path: "/v2/hm/product",
+    methods: ["GET", "POST"],
+    summary: "H&M Product",
+    description:
+      "Read an H&M product, including the selling price, colors, and sizes in stock.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "H&M product URL or an article code.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Store used when query is an article code. fr_fr (default) or en_us. A full URL keeps its own locale.",
+        default: "fr_fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hm-search",
+    operation: "hm_search",
+    path: "/v2/hm/search",
+    methods: ["GET", "POST"],
+    summary: "H&M Search",
+    description:
+      "Search H&M by keyword and return product cards with the current selling price.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or an H&M search URL.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Store locale. fr_fr (default) or en_us. A full URL keeps its own locale.",
+        default: "fr_fr",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hollywoodreporter-article",
+    operation: "hollywoodreporter_article",
+    path: "/v2/hollywoodreporter/article",
+    methods: ["GET", "POST"],
+    summary: "The Hollywood Reporter Article",
+    description:
+      "Read one The Hollywood Reporter story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Hollywood Reporter article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hollywoodreporter-search",
+    operation: "hollywoodreporter_search",
+    path: "/v2/hollywoodreporter/search",
+    methods: ["GET", "POST"],
+    summary: "The Hollywood Reporter Search",
+    description:
+      "List The Hollywood Reporter stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Hollywood Reporter URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -8659,6 +20160,264 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "housingwire-article",
+    operation: "housingwire_article",
+    path: "/v2/housingwire/article",
+    methods: ["GET", "POST"],
+    summary: "HousingWire Article",
+    description:
+      "Read one HousingWire story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "HousingWire article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "housingwire-search",
+    operation: "housingwire_search",
+    path: "/v2/housingwire/search",
+    methods: ["GET", "POST"],
+    summary: "HousingWire Search",
+    description: "List HousingWire stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a HousingWire URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hrdive-article",
+    operation: "hrdive_article",
+    path: "/v2/hrdive/article",
+    methods: ["GET", "POST"],
+    summary: "HR Dive Article",
+    description:
+      "Read one HR Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "HR Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "hrdive-search",
+    operation: "hrdive_search",
+    path: "/v2/hrdive/search",
+    methods: ["GET", "POST"],
+    summary: "HR Dive Search",
+    description: "List HR Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a HR Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "huffpost-article",
+    operation: "huffpost_article",
+    path: "/v2/huffpost/article",
+    methods: ["GET", "POST"],
+    summary: "HuffPost Article",
+    description:
+      "Read one HuffPost story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "HuffPost article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "huffpost-search",
+    operation: "huffpost_search",
+    path: "/v2/huffpost/search",
+    methods: ["GET", "POST"],
+    summary: "HuffPost Search",
+    description: "List HuffPost stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a HuffPost URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "huggingface-model",
     operation: "huggingface_model",
     path: "/v2/huggingface/model",
@@ -8714,6 +20473,104 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: true,
         description:
           "Required. A model keyword, a huggingface.co/models URL, or the full pagination.next cursor URL from a previous page.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "huuto-ad",
+    operation: "huuto_ad",
+    path: "/v2/huuto/ad",
+    methods: ["GET", "POST"],
+    summary: "Huuto Ad",
+    description: "One Huuto ad. query is the full /kohteet/ URL from search.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full huuto.net ad URL. Example: https://www.huuto.net/kohteet/kiss-kirja/655226938",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed object",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "huuto-search",
+    operation: "huuto_search",
+    path: "/v2/huuto/search",
+    methods: ["GET", "POST"],
+    summary: "Huuto Search",
+    description:
+      "Auctions and buy-now ads on huuto.net. query is a keyword such as kirja, or a full search URL. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a huuto.net search URL. Example: kirja",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed object",
       },
       {
         name: "fields",
@@ -8861,7 +20718,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Idealo Product",
     description:
-      "Get an Idealo product from Spain, France, or Germany. URL or product id. Offers, shipping, specs, and images via WebUnlocker (3 credits).",
+      "Get an Idealo product from Spain, France, or Germany. URL or product id. Offers, shipping, specs, and images via WebUnlocker (300 credits).",
     params: [
       {
         name: "query",
@@ -8907,7 +20764,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Idealo Search",
     description:
-      "Search Idealo Spain, France, and Germany. Keyword or search URL. Prices, shipping, ratings, and pagination via WebUnlocker (3 credits).",
+      "Search Idealo Spain, France, and Germany. Keyword or search URL. Prices, shipping, ratings, and pagination via WebUnlocker (300 credits).",
     params: [
       {
         name: "query",
@@ -8927,6 +20784,92 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description: "Search page. 2 appends ?page=2.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "ign-article",
+    operation: "ign_article",
+    path: "/v2/ign/article",
+    methods: ["GET", "POST"],
+    summary: "IGN Article",
+    description:
+      "Read one IGN story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "IGN article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "ign-search",
+    operation: "ign_search",
+    path: "/v2/ign/search",
+    methods: ["GET", "POST"],
+    summary: "IGN Search",
+    description: "List IGN stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a IGN URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -9047,7 +20990,6 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "The expose id, or the expose page URL.",
-        default: "168052908",
       },
       {
         name: "return_page_source",
@@ -9095,7 +21037,6 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "Where to search.",
-        default: "berlin/berlin",
       },
       {
         name: "real_estate_type",
@@ -9641,6 +21582,174 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "independent-article",
+    operation: "independent_article",
+    path: "/v2/independent/article",
+    methods: ["GET", "POST"],
+    summary: "The Independent Article",
+    description:
+      "Read one The Independent story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Independent article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "independent-search",
+    operation: "independent_search",
+    path: "/v2/independent/search",
+    methods: ["GET", "POST"],
+    summary: "The Independent Search",
+    description:
+      "List The Independent stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Independent URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "indiehackers-product",
+    operation: "indiehackers_product",
+    path: "/v2/indiehackers/product",
+    methods: ["GET", "POST"],
+    summary: "Indie Hackers Product",
+    description:
+      "Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Indie Hackers product slug or product URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "indiehackers-search",
+    operation: "indiehackers_search",
+    path: "/v2/indiehackers/search",
+    methods: ["GET", "POST"],
+    summary: "Indie Hackers Search",
+    description:
+      "Search Indie Hackers products by keyword or slug, or list the public product directory.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword, product slug, or the public products URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "inet-product",
     operation: "inet_product",
     path: "/v2/inet/product",
@@ -9714,6 +21823,352 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description: "Set to true to get the raw HTML in result.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "inkstick-article",
+    operation: "inkstick_article",
+    path: "/v2/inkstick/article",
+    methods: ["GET", "POST"],
+    summary: "Inkstick Article",
+    description:
+      "Read one Inkstick story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Inkstick article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "inkstick-search",
+    operation: "inkstick_search",
+    path: "/v2/inkstick/search",
+    methods: ["GET", "POST"],
+    summary: "Inkstick Search",
+    description: "List Inkstick stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Inkstick URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "inman-article",
+    operation: "inman_article",
+    path: "/v2/inman/article",
+    methods: ["GET", "POST"],
+    summary: "Inman Article",
+    description:
+      "Read one Inman story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Inman article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "inman-search",
+    operation: "inman_search",
+    path: "/v2/inman/search",
+    methods: ["GET", "POST"],
+    summary: "Inman Search",
+    description: "List Inman stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Inman URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "inmuebles24-ad",
+    operation: "inmuebles24_ad",
+    path: "/v2/inmuebles24/ad",
+    methods: ["GET", "POST"],
+    summary: "Inmuebles24 Ad",
+    description:
+      "Read one Inmuebles24 listing from its URL. Returns the price, the covered area, the address and the full listing text.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Listing URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "inmuebles24-search",
+    operation: "inmuebles24_search",
+    path: "/v2/inmuebles24/search",
+    methods: ["GET", "POST"],
+    summary: "Inmuebles24 Search",
+    description:
+      "Search Inmuebles24 listings by place or results URL. Returns price, location, area and pagination.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A place or a full inmuebles24.com results URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page from 1. Page 2 is sent as -pagina-2.html.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "insideclimatenews-article",
+    operation: "insideclimatenews_article",
+    path: "/v2/insideclimatenews/article",
+    methods: ["GET", "POST"],
+    summary: "Inside Climate News Article",
+    description:
+      "Read one Inside Climate News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Inside Climate News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "insideclimatenews-search",
+    operation: "insideclimatenews_search",
+    path: "/v2/insideclimatenews/search",
+    methods: ["GET", "POST"],
+    summary: "Inside Climate News Search",
+    description:
+      "List Inside Climate News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Inside Climate News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -9829,7 +22284,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Intermarché Product",
     description:
-      "Get an Intermarché product sheet for a store (shop_id). Try an EAN or product URL with shop_id=11301. 3 credits per call.",
+      "Read one Intermarché product for a chosen store. Pass an EAN or a product URL plus the shop id.",
     params: [
       {
         name: "query",
@@ -9876,7 +22331,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Intermarché Search",
     description:
-      "Search Intermarché products for a store (shop_id). Try query=lait and shop_id=11301. 3 credits per call.",
+      "Search Intermarché groceries for one store. Pass a keyword and the shop id from the store finder, then page the aisle.",
     params: [
       {
         name: "query",
@@ -10116,13 +22571,188 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "jeuneafrique-article",
+    operation: "jeuneafrique_article",
+    path: "/v2/jeuneafrique/article",
+    methods: ["GET", "POST"],
+    summary: "Jeune Afrique Article",
+    description:
+      "Read one Jeune Afrique story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Jeune Afrique article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "jeuneafrique-search",
+    operation: "jeuneafrique_search",
+    path: "/v2/jeuneafrique/search",
+    methods: ["GET", "POST"],
+    summary: "Jeune Afrique Search",
+    description:
+      "List Jeune Afrique stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Jeune Afrique URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "jeuxvideo-article",
+    operation: "jeuxvideo_article",
+    path: "/v2/jeuxvideo/article",
+    methods: ["GET", "POST"],
+    summary: "Jeuxvideo.com Article",
+    description:
+      "Read one Jeuxvideo.com story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Jeuxvideo.com article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "jeuxvideo-search",
+    operation: "jeuxvideo_search",
+    path: "/v2/jeuxvideo/search",
+    methods: ["GET", "POST"],
+    summary: "Jeuxvideo.com Search",
+    description: "List Jeuxvideo.com stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Jeuxvideo.com URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "jobs",
     operation: "jobs",
     path: "/v1/jobs/{id}",
     methods: ["GET"],
     summary: "Jobs",
     description:
-      "Poll the status, progress (0–100) and result of a job started with is_async=true. Polling is free. Poll until status is terminal: CompletedJob, Error, NotFound or BadRequest.",
+      "Poll the status, progress (0–100) and result of a job started with is_async=true.",
     params: [
       {
         name: "id",
@@ -10130,6 +22760,291 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: true,
         description:
           "The job_id returned by an endpoint called with is_async=true.",
+      },
+    ],
+  },
+  {
+    command: "jofogas-ad",
+    operation: "jofogas_ad",
+    path: "/v2/jofogas/ad",
+    methods: ["GET", "POST"],
+    summary: "Jófogás Ad",
+    description:
+      "Read one Jófogás ad, including its price, location, date, description, images, and seller.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Ad URL ending in .htm.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "jofogas-search",
+    operation: "jofogas_search",
+    path: "/v2/jofogas/search",
+    methods: ["GET", "POST"],
+    summary: "Jófogás Search",
+    description:
+      "List Jófogás classifieds for a keyword or a search URL, with price, location, and the date the card publishes.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Jófogás search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "joybuy-product",
+    operation: "joybuy_product",
+    path: "/v2/joybuy/product",
+    methods: ["GET", "POST"],
+    summary: "Joybuy Product",
+    description:
+      "Extract one Joybuy product from its URL or SKU: price, currency, stock, images, GTIN, categories, specifications and delivery.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product URL (/dp/{sku} or /dp/{slug}/{sku}) or a numeric SKU. A search URL returns 400. A bare SKU uses region (default fr). m.joybuy.* is read as www.joybuy.*.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Storefront when query is a bare SKU: fr (default), de, nl, be, lu, uk or gb. be and lu both use www.joybuy.nl. Ignored when query is a URL. Any other value returns 400.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "joybuy-search",
+    operation: "joybuy_search",
+    path: "/v2/joybuy/search",
+    methods: ["GET", "POST"],
+    summary: "Joybuy Search",
+    description:
+      "Search Joybuy product cards from a keyword or a search URL. Returns the SKU, URL, price, currency, brand, stock, rating and pagination.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Keyword, or a full Joybuy search URL (/s?k=). A product URL returns 400. A keyword is searched on region (default fr). A full URL selects its own host and region is ignored. URL-encode this value whe…",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, from 1. Overrides a page already present in the search URL. Omit it to keep the URL page, or to request page 1 for a keyword.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Storefront for a keyword: fr (default), de, nl, be, lu, uk or gb. be and lu both use www.joybuy.nl. gb is the same storefront as uk. Ignored when query is a full URL. Any other value returns 400.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "kffhealthnews-article",
+    operation: "kffhealthnews_article",
+    path: "/v2/kffhealthnews/article",
+    methods: ["GET", "POST"],
+    summary: "KFF Health News Article",
+    description:
+      "Read one KFF Health News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "KFF Health News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "kffhealthnews-search",
+    operation: "kffhealthnews_search",
+    path: "/v2/kffhealthnews/search",
+    methods: ["GET", "POST"],
+    summary: "KFF Health News Search",
+    description:
+      "List KFF Health News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a KFF Health News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
       },
     ],
   },
@@ -10278,6 +23193,451 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "kleinanzeigen-ad",
+    operation: "kleinanzeigen_ad",
+    path: "/v2/kleinanzeigen/ad",
+    methods: ["GET", "POST"],
+    summary: "Kleinanzeigen Ad",
+    description:
+      "Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Ad URL or numeric ad id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "kleinanzeigen-search",
+    operation: "kleinanzeigen_search",
+    path: "/v2/kleinanzeigen/search",
+    methods: ["GET", "POST"],
+    summary: "Kleinanzeigen Search",
+    description:
+      "List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Kleinanzeigen search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "komplett-product",
+    operation: "komplett_product",
+    path: "/v2/komplett/product",
+    methods: ["GET", "POST"],
+    summary: "Komplett Product",
+    description:
+      "One product on komplett.no. query is the full product URL. Prices stay in NOK. iPhone 18 Pro 256GB burgundy is 15990 NOK, displayed 15 990,-, brand Apple, availability 20+ stk. på lager.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full komplett.no product URL. Example: https://www.komplett.no/product/1343855/mobil-tablets-klokker/mobiltelefoner/iphone-18-pro-256gb-burgundy",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed product. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "komplett-search",
+    operation: "komplett_search",
+    path: "/v2/komplett/search",
+    methods: ["GET", "POST"],
+    summary: "Komplett Search",
+    description:
+      "Search komplett.no. query is a keyword such as iphone, or a full search URL. Prices stay in NOK.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Keyword or a full komplett.no search URL. Example: iphone",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number, starting at 1. Komplett embeds only the first page, so page 2 is 404. Example: 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed listing. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "koreaherald-article",
+    operation: "koreaherald_article",
+    path: "/v2/koreaherald/article",
+    methods: ["GET", "POST"],
+    summary: "The Korea Herald Article",
+    description:
+      "Read one The Korea Herald story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Korea Herald article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "koreaherald-search",
+    operation: "koreaherald_search",
+    path: "/v2/koreaherald/search",
+    methods: ["GET", "POST"],
+    summary: "The Korea Herald Search",
+    description:
+      "List The Korea Herald stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Korea Herald URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "kotaku-article",
+    operation: "kotaku_article",
+    path: "/v2/kotaku/article",
+    methods: ["GET", "POST"],
+    summary: "Kotaku Article",
+    description:
+      "Read one Kotaku story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Kotaku article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "kotaku-search",
+    operation: "kotaku_search",
+    path: "/v2/kotaku/search",
+    methods: ["GET", "POST"],
+    summary: "Kotaku Search",
+    description: "List Kotaku stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Kotaku URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "krebs-article",
+    operation: "krebs_article",
+    path: "/v2/krebs/article",
+    methods: ["GET", "POST"],
+    summary: "Krebs on Security Article",
+    description:
+      "Read one Krebs on Security story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Krebs on Security article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "krebs-search",
+    operation: "krebs_search",
+    path: "/v2/krebs/search",
+    methods: ["GET", "POST"],
+    summary: "Krebs on Security Search",
+    description:
+      "List Krebs on Security stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Krebs on Security URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "kroger-product",
     operation: "kroger_product",
     path: "/v2/kroger/product",
@@ -10390,13 +23750,99 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "lacroix-article",
+    operation: "lacroix_article",
+    path: "/v2/lacroix/article",
+    methods: ["GET", "POST"],
+    summary: "La Croix Article",
+    description:
+      "Read one La Croix story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "La Croix article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lacroix-search",
+    operation: "lacroix_search",
+    path: "/v2/lacroix/search",
+    methods: ["GET", "POST"],
+    summary: "La Croix Search",
+    description: "List La Croix stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a La Croix URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "lamudi-ad",
     operation: "lamudi_ad",
     path: "/v2/lamudi/ad",
     methods: ["GET", "POST"],
     summary: "Lamudi Ad",
     description:
-      "Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 2 credits).",
+      "Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 200 credits).",
     params: [
       {
         name: "query",
@@ -10437,7 +23883,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Lamudi Search",
     description:
-      "Search Lamudi Philippines and Indonesia listings. Pass a search URL in query, or use location and filters. Prices, area, rooms, tags, and pagination via browser rendering (2 credits).",
+      "Search Lamudi Philippines and Indonesia listings. Pass a search URL in query, or use location and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (200 credits).",
     params: [
       {
         name: "query",
@@ -10515,6 +23961,174 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description: "Sort order.",
         default: "relevance",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "latimes-article",
+    operation: "latimes_article",
+    path: "/v2/latimes/article",
+    methods: ["GET", "POST"],
+    summary: "Los Angeles Times Article",
+    description:
+      "Read one Los Angeles Times story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Los Angeles Times article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "latimes-search",
+    operation: "latimes_search",
+    path: "/v2/latimes/search",
+    methods: ["GET", "POST"],
+    summary: "Los Angeles Times Search",
+    description:
+      "List Los Angeles Times stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Los Angeles Times URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "launchingnext-search",
+    operation: "launchingnext_search",
+    path: "/v2/launchingnext/search",
+    methods: ["GET", "POST"],
+    summary: "Launching Next Search",
+    description:
+      "List Launching Next startups from a topic keyword or a listing page URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Topic keyword, or a Launching Next listing URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "launchingnext-startup",
+    operation: "launchingnext_startup",
+    path: "/v2/launchingnext/startup",
+    methods: ["GET", "POST"],
+    summary: "Launching Next Startup",
+    description:
+      "Fetch one Launching Next startup, including tagline, website, publish date, and screenshots.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Launching Next startup URL, or slug/id.",
       },
       {
         name: "fields",
@@ -10672,13 +24286,306 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "lefigaro-article",
+    operation: "lefigaro_article",
+    path: "/v2/lefigaro/article",
+    methods: ["GET", "POST"],
+    summary: "Le Figaro Article",
+    description:
+      "Read one Le Figaro story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Le Figaro article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lefigaro-search",
+    operation: "lefigaro_search",
+    path: "/v2/lefigaro/search",
+    methods: ["GET", "POST"],
+    summary: "Le Figaro Search",
+    description:
+      "List Le Figaro stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Le Figaro URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lego-product",
+    operation: "lego_product",
+    path: "/v2/lego/product",
+    methods: ["GET", "POST"],
+    summary: "LEGO Product",
+    description:
+      "Read a LEGO set on www.lego.com, including the selling price and whether it can be added to the cart.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product URL on a kept locale, a slug such as taj-mahal-21056, or a set number such as 21056.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Shop locale when query is a slug or a set number. One of: cs-cz, da-dk, de-at, de-ch, de-de, de-lu, en-at, en-au, en-be, en-ca, en-ch, en-cz, en-de, en-dk, en-ee, en-es, en-fi, en-fr, en-gb, en-gr, e…",
+        default: "fr-fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the rendered page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lego-search",
+    operation: "lego_search",
+    path: "/v2/lego/search",
+    methods: ["GET", "POST"],
+    summary: "LEGO Search",
+    description:
+      "Search a LEGO shop on www.lego.com and return set cards with the selling price.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword, or a www.lego.com search URL on a kept locale.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Shop locale when query is a keyword. One of: cs-cz, da-dk, de-at, de-ch, de-de, de-lu, en-at, en-au, en-be, en-ca, en-ch, en-cz, en-de, en-dk, en-ee, en-es, en-fi, en-fr, en-gb, en-gr, en-hu, en-ie,…",
+        default: "fr-fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the rendered page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lemonde-article",
+    operation: "lemonde_article",
+    path: "/v2/lemonde/article",
+    methods: ["GET", "POST"],
+    summary: "Le Monde Article",
+    description:
+      "Read one Le Monde story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Le Monde article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lemonde-search",
+    operation: "lemonde_search",
+    path: "/v2/lemonde/search",
+    methods: ["GET", "POST"],
+    summary: "Le Monde Search",
+    description:
+      "List Le Monde stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Le Monde URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "lenovo-product",
     operation: "lenovo_product",
     path: "/v2/lenovo/product",
     methods: ["GET", "POST"],
     summary: "Lenovo Product",
     description:
-      "Extract a Lenovo product page by URL: id, name, price, currency, availability, images, and description (browser rendering, 2 credits).",
+      "Extract a Lenovo product page by URL: id, name, price, currency, availability, images, and description (browser rendering, 200 credits).",
     params: [
       {
         name: "query",
@@ -10719,7 +24626,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Lenovo Search",
     description:
-      "Search Lenovo products by keyword or listing URL. Returns product id, price, currency, series, and availability via browser rendering (2 credits).",
+      "Search Lenovo products by keyword or listing URL. Returns product id, price, currency, series, and availability via browser rendering (200 credits).",
     params: [
       {
         name: "query",
@@ -10734,6 +24641,179 @@ export const COMMANDS: readonly CommandDefinition[] = [
         description:
           "Store locale when query is a keyword (ignored for full URLs).",
         default: "fr/fr",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "leparisien-article",
+    operation: "leparisien_article",
+    path: "/v2/leparisien/article",
+    methods: ["GET", "POST"],
+    summary: "Le Parisien Article",
+    description:
+      "Read one Le Parisien story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Le Parisien article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "leparisien-search",
+    operation: "leparisien_search",
+    path: "/v2/leparisien/search",
+    methods: ["GET", "POST"],
+    summary: "Le Parisien Search",
+    description: "List Le Parisien stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Le Parisien URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lequipe-article",
+    operation: "lequipe_article",
+    path: "/v2/lequipe/article",
+    methods: ["GET", "POST"],
+    summary: "L'Équipe Article",
+    description:
+      "Read one L'Équipe story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "L'Équipe article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lequipe-search",
+    operation: "lequipe_search",
+    path: "/v2/lequipe/search",
+    methods: ["GET", "POST"],
+    summary: "L'Équipe Search",
+    description:
+      "List L'Équipe stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a L'Équipe URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -10867,6 +24947,179 @@ export const COMMANDS: readonly CommandDefinition[] = [
         description:
           'When set to true, returns the raw HTML of the page instead of the parsed JSON payload. Useful for debugging or custom parsing. The response shape is {"return": "<html>..."}. Defaults to false.',
         default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lesechos-article",
+    operation: "lesechos_article",
+    path: "/v2/lesechos/article",
+    methods: ["GET", "POST"],
+    summary: "Les Echos Article",
+    description:
+      "Read one Les Echos story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Les Echos article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lesechos-search",
+    operation: "lesechos_search",
+    path: "/v2/lesechos/search",
+    methods: ["GET", "POST"],
+    summary: "Les Echos Search",
+    description:
+      "List Les Echos stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Les Echos URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lexpress-article",
+    operation: "lexpress_article",
+    path: "/v2/lexpress/article",
+    methods: ["GET", "POST"],
+    summary: "L'Express Article",
+    description:
+      "Read one L'Express story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "L'Express article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lexpress-search",
+    operation: "lexpress_search",
+    path: "/v2/lexpress/search",
+    methods: ["GET", "POST"],
+    summary: "L'Express Search",
+    description: "List L'Express stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a L'Express URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -11245,8 +25498,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "page",
         type: "number",
         required: false,
-        description:
-          "Page number for paginating through results. Default is 1. Each page returns up to 25 job listings.",
+        description: "Page number. Default is 1.",
         default: 1,
       },
       {
@@ -11452,7 +25704,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "LinkedIn Ad Library Ad",
     description:
-      "Get one LinkedIn Ad Library creative by URL or id: copy, CTA, payer, impressions, and targeting (2 credits).",
+      "Get one LinkedIn Ad Library creative by URL or id: copy, CTA, payer, impressions, and targeting (200 credits).",
     params: [
       {
         name: "query",
@@ -11492,7 +25744,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "LinkedIn Ad Library Search",
     description:
-      "Search the LinkedIn Ad Library by advertiser, keyword, country, and date. Returns ad cards and pagination (2 credits).",
+      "Search the LinkedIn Ad Library by advertiser, keyword, country, and date. Returns ad cards and pagination (200 credits).",
     params: [
       {
         name: "query",
@@ -11544,6 +25796,92 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: false,
         description: "Opaque cursor from pagination.cursor / pagination.next.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lobs-article",
+    operation: "lobs_article",
+    path: "/v2/lobs/article",
+    methods: ["GET", "POST"],
+    summary: "L'Obs Article",
+    description:
+      "Read one L'Obs story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "L'Obs article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "lobs-search",
+    operation: "lobs_search",
+    path: "/v2/lobs/search",
+    methods: ["GET", "POST"],
+    summary: "L'Obs Search",
+    description: "List L'Obs stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a L'Obs URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -11660,6 +25998,105 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "macys-product",
+    operation: "macys_product",
+    path: "/v2/macys/product",
+    methods: ["GET", "POST"],
+    summary: "Macy's Product",
+    description: "Read a Macy's product from its URL or numeric id.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Product URL on macys.com, or a numeric product id.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "macys-search",
+    operation: "macys_search",
+    path: "/v2/macys/search",
+    methods: ["GET", "POST"],
+    summary: "Macy's Search",
+    description: "Search Macy's by keyword or a macys.com URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a macys.com URL. Another domain is rejected.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Page 2 uses /Pageindex/2.",
+        default: 1,
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "maersk-tracking",
     operation: "maersk_tracking",
     path: "/v2/maersk/tracking",
@@ -11681,6 +26118,117 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           'When true, return the rendered HTML as {"result": "..."} instead of structured JSON. Defaults to false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "mango-product",
+    operation: "mango_product",
+    path: "/v2/mango/product",
+    methods: ["GET", "POST"],
+    summary: "Mango Product",
+    description:
+      "Fetch a Mango product by URL, including the selling price and sizes in stock.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A shop.mango.com product URL. The colour segment in the path selects the colour.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Unused when query is a full product URL. The URL path carries the region.",
+        default: "fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "mango-search",
+    operation: "mango_search",
+    path: "/v2/mango/search",
+    methods: ["GET", "POST"],
+    summary: "Mango Search",
+    description:
+      "Search Mango by keyword and return product cards with the current selling price.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a shop.mango.com search URL.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Store for a keyword. fr (default) is /fr/fr/search/femme. us is /us/en/search/women. gb and uk are /gb/en/search/women. A full URL keeps its own path.",
+        default: "fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed search.",
+        default: false,
       },
       {
         name: "fields",
@@ -11809,6 +26357,260 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: true,
         description:
           "ManoMano category URL or keyword. A keyword is opened on manomano.fr.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "marianne-article",
+    operation: "marianne_article",
+    path: "/v2/marianne/article",
+    methods: ["GET", "POST"],
+    summary: "Marianne Article",
+    description:
+      "Read one Marianne story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Marianne article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "marianne-search",
+    operation: "marianne_search",
+    path: "/v2/marianne/search",
+    methods: ["GET", "POST"],
+    summary: "Marianne Search",
+    description: "List Marianne stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Marianne URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "marketingdive-article",
+    operation: "marketingdive_article",
+    path: "/v2/marketingdive/article",
+    methods: ["GET", "POST"],
+    summary: "Marketing Dive Article",
+    description:
+      "Read one Marketing Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Marketing Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "marketingdive-search",
+    operation: "marketingdive_search",
+    path: "/v2/marketingdive/search",
+    methods: ["GET", "POST"],
+    summary: "Marketing Dive Search",
+    description:
+      "List Marketing Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Marketing Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "marktplaats-ad",
+    operation: "marktplaats_ad",
+    path: "/v2/marktplaats/ad",
+    methods: ["GET", "POST"],
+    summary: "Marktplaats Ad",
+    description:
+      "Fetch one Marktplaats ad as a flat object, with price, location, and the posted date when the page publishes it.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Ad URL or Marktplaats ad id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "marktplaats-search",
+    operation: "marktplaats_search",
+    path: "/v2/marktplaats/search",
+    methods: ["GET", "POST"],
+    summary: "Marktplaats Search",
+    description:
+      "List Marktplaats classifieds for a keyword or a search URL, with price, location, and the calendar date when the card prints one.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Marktplaats search URL.",
       },
       {
         name: "fields",
@@ -12037,6 +26839,291 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "mekonomen-product",
+    operation: "mekonomen_product",
+    path: "/v2/mekonomen/product",
+    methods: ["GET", "POST"],
+    summary: "Mekonomen Product",
+    description:
+      "One car part from mekonomen.se. query is the full product URL. Prices stay in Swedish kronor.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full mekonomen.se product URL. Example: https://www.mekonomen.se/oljefilter-mahle-12669993",
+        default: "https://www.mekonomen.se/oljefilter-mahle-12669993",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed part. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "mekonomen-search",
+    operation: "mekonomen_search",
+    path: "/v2/mekonomen/search",
+    methods: ["GET", "POST"],
+    summary: "Mekonomen Search",
+    description:
+      "Car parts and accessories on mekonomen.se. query is a parts keyword such as oljefilter, or a full results URL. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Parts keyword or a mekonomen.se search URL. Example: oljefilter",
+        default: "oljefilter",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed parts. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "mercari-item",
+    operation: "mercari_item",
+    path: "/v2/mercari/item",
+    methods: ["GET", "POST"],
+    summary: "Mercari Item",
+    description:
+      "Retrieve one Mercari listing, including title, price, currency, photos, and the storefront region.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A Mercari item URL, or an item id together with region.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Storefront used when query is only an id. A URL already selects the region.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "mercari-search",
+    operation: "mercari_search",
+    path: "/v2/mercari/search",
+    methods: ["GET", "POST"],
+    summary: "Mercari Search",
+    description:
+      "Search Mercari listings and return titles, prices, photos, and the next page token.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A keyword or a Mercari search URL. The URL selects the storefront.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Storefront for a bare keyword. A URL already selects the region.",
+      },
+      {
+        name: "page",
+        type: "string",
+        required: false,
+        description:
+          "pageToken from pagination.next. Leave empty for the first page.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "microlaunch-product",
+    operation: "microlaunch_product",
+    path: "/v2/microlaunch/product",
+    methods: ["GET", "POST"],
+    summary: "Microlaunch Product",
+    description: "Fetch one Microlaunch launch by URL or slug.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A Microlaunch launch URL or slug.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "microlaunch-search",
+    operation: "microlaunch_search",
+    path: "/v2/microlaunch/search",
+    methods: ["GET", "POST"],
+    summary: "Microlaunch Search",
+    description:
+      "Search Microlaunch launches by keyword or by a tag or listing URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A keyword or a Microlaunch tag or listing URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "micromania-product",
     operation: "micromania_product",
     path: "/v2/micromania/product",
@@ -12140,6 +27227,46 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "milanuncios-search",
+    operation: "milanuncios_search",
+    path: "/v2/milanuncios/search",
+    methods: ["GET", "POST"],
+    summary: "Milanuncios Search",
+    description:
+      "List Milanuncios classifieds for a keyword or a search URL, with price, location, and the published date.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Milanuncios search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "mobile-ad",
     operation: "mobile_ad",
     path: "/v2/mobile/ad",
@@ -12200,7 +27327,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Mobile Search",
     description:
-      "Mobile Search API. Same mobile.de inventory for every locale. locale sets the language label and ad links, not which cars are returned. (3 credits)",
+      "Mobile Search API. Same mobile.de inventory for every locale. locale sets the language label and ad links, not which cars are returned. (300 credits)",
     params: [
       {
         name: "query",
@@ -12228,6 +27355,92 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           'When true, return the raw HTML page source as {"result": "..."} instead of structured JSON. Defaults to false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "mongabay-article",
+    operation: "mongabay_article",
+    path: "/v2/mongabay/article",
+    methods: ["GET", "POST"],
+    summary: "Mongabay Article",
+    description:
+      "Read one Mongabay story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Mongabay article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "mongabay-search",
+    operation: "mongabay_search",
+    path: "/v2/mongabay/search",
+    methods: ["GET", "POST"],
+    summary: "Mongabay Search",
+    description: "List Mongabay stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Mongabay URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -12355,6 +27568,179 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "motherjones-article",
+    operation: "motherjones_article",
+    path: "/v2/motherjones/article",
+    methods: ["GET", "POST"],
+    summary: "Mother Jones Article",
+    description:
+      "Read one Mother Jones story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Mother Jones article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "motherjones-search",
+    operation: "motherjones_search",
+    path: "/v2/motherjones/search",
+    methods: ["GET", "POST"],
+    summary: "Mother Jones Search",
+    description: "List Mother Jones stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Mother Jones URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "motor1-article",
+    operation: "motor1_article",
+    path: "/v2/motor1/article",
+    methods: ["GET", "POST"],
+    summary: "Motor1 Article",
+    description:
+      "Read one Motor1 story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Motor1 article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "motor1-search",
+    operation: "motor1_search",
+    path: "/v2/motor1/search",
+    methods: ["GET", "POST"],
+    summary: "Motor1 Search",
+    description: "List Motor1 stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Motor1 URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "mrbricolage-suggest",
     operation: "mrbricolage_suggest",
     path: "/v2/mrbricolage/suggest",
@@ -12369,6 +27755,322 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: true,
         description:
           "Search keyword or EAN used to query the Mr.Bricolage live suggest endpoint. Accepts product names, partial titles or numeric identifiers such as EAN barcodes.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "msc-search",
+    operation: "msc_search",
+    path: "/v2/msc/search",
+    methods: ["GET", "POST"],
+    summary: "MSC Search",
+    description:
+      "Search MSC sailings on the country sites. locale selects the market. An empty query opens that market's search. A full URL must stay on the same host and on /search.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Empty opens the market search. A full https URL must stay on that market host and on a /search path. Any other value returns 400.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Result page, starting at 1. The site reads ?page=. Zero or a negative value returns 400.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Market when query is empty. en_US is the default. Also en_GB, fr_FR, de_DE, de_AT, es_ES and it_IT. A URL on another MSC host returns 400 when locale names a different market. An unknown value return…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the rendered HTML instead of the parsed listing.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "myntra-product",
+    operation: "myntra_product",
+    path: "/v2/myntra/product",
+    methods: ["GET", "POST"],
+    summary: "Myntra Product",
+    description:
+      "Read one Myntra product, including selling price, MRP, and the printed discount label.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Myntra product URL ending in /buy.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "myntra-search",
+    operation: "myntra_search",
+    path: "/v2/myntra/search",
+    methods: ["GET", "POST"],
+    summary: "Myntra Search",
+    description:
+      "List Myntra products for a keyword or a search URL, with price and the printed discount label.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Myntra search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nationalmortgagenews-article",
+    operation: "nationalmortgagenews_article",
+    path: "/v2/nationalmortgagenews/article",
+    methods: ["GET", "POST"],
+    summary: "National Mortgage News Article",
+    description:
+      "Read one National Mortgage News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "National Mortgage News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nationalmortgagenews-search",
+    operation: "nationalmortgagenews_search",
+    path: "/v2/nationalmortgagenews/search",
+    methods: ["GET", "POST"],
+    summary: "National Mortgage News Search",
+    description:
+      "List National Mortgage News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a National Mortgage News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nbcnews-article",
+    operation: "nbcnews_article",
+    path: "/v2/nbcnews/article",
+    methods: ["GET", "POST"],
+    summary: "NBC News Article",
+    description:
+      "Read one NBC News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "NBC News article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nbcnews-search",
+    operation: "nbcnews_search",
+    path: "/v2/nbcnews/search",
+    methods: ["GET", "POST"],
+    summary: "NBC News Search",
+    description:
+      "List NBC News stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a NBC News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -12496,13 +28198,232 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "news24-article",
+    operation: "news24_article",
+    path: "/v2/news24/article",
+    methods: ["GET", "POST"],
+    summary: "News24 Article",
+    description:
+      "Read one News24 story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "News24 article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "news24-search",
+    operation: "news24_search",
+    path: "/v2/news24/search",
+    methods: ["GET", "POST"],
+    summary: "News24 Search",
+    description:
+      "List News24 stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a News24 URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "newsweek-article",
+    operation: "newsweek_article",
+    path: "/v2/newsweek/article",
+    methods: ["GET", "POST"],
+    summary: "Newsweek Article",
+    description:
+      "Read one Newsweek story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Newsweek article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "newsweek-search",
+    operation: "newsweek_search",
+    path: "/v2/newsweek/search",
+    methods: ["GET", "POST"],
+    summary: "Newsweek Search",
+    description: "List Newsweek stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Newsweek URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nike-product",
+    operation: "nike_product",
+    path: "/v2/nike/product",
+    methods: ["GET", "POST"],
+    summary: "Nike Product",
+    description: "Read a Nike product page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Nike product URL whose path contains /t/.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "northdata-company",
     operation: "northdata_company",
     path: "/v2/northdata/company",
     methods: ["GET", "POST"],
     summary: "North Data Company",
     description:
-      "North Data company profile: register, address, financials and history (1 credit).",
+      "North Data company profile: register, address, financials and history (100 credits).",
     params: [
       {
         name: "query",
@@ -12557,7 +28478,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "North Data Search",
     description:
-      "Search North Data companies and people by name. Returns suggestion cards and pagination (1 credit).",
+      "Search North Data companies and people by name. Returns suggestion cards and pagination (100 credits).",
     params: [
       {
         name: "query",
@@ -12586,6 +28507,179 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "Only 1. Below 1 returns 400. Above 1 returns 404. At most 15 rows.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nos-article",
+    operation: "nos_article",
+    path: "/v2/nos/article",
+    methods: ["GET", "POST"],
+    summary: "NOS Article",
+    description:
+      "Read one NOS story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "NOS article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nos-search",
+    operation: "nos_search",
+    path: "/v2/nos/search",
+    methods: ["GET", "POST"],
+    summary: "NOS Search",
+    description:
+      "List NOS stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a NOS URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "novethic-article",
+    operation: "novethic_article",
+    path: "/v2/novethic/article",
+    methods: ["GET", "POST"],
+    summary: "Novethic Article",
+    description:
+      "Read one Novethic story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Novethic article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "novethic-search",
+    operation: "novethic_search",
+    path: "/v2/novethic/search",
+    methods: ["GET", "POST"],
+    summary: "Novethic Search",
+    description: "List Novethic stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Novethic URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -12763,6 +28857,180 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "npr-article",
+    operation: "npr_article",
+    path: "/v2/npr/article",
+    methods: ["GET", "POST"],
+    summary: "NPR Article",
+    description:
+      "Read one NPR story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "NPR article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "npr-search",
+    operation: "npr_search",
+    path: "/v2/npr/search",
+    methods: ["GET", "POST"],
+    summary: "NPR Search",
+    description: "List NPR stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a NPR URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nypost-article",
+    operation: "nypost_article",
+    path: "/v2/nypost/article",
+    methods: ["GET", "POST"],
+    summary: "New York Post Article",
+    description:
+      "Read one New York Post story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "New York Post article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "nypost-search",
+    operation: "nypost_search",
+    path: "/v2/nypost/search",
+    methods: ["GET", "POST"],
+    summary: "New York Post Search",
+    description:
+      "List New York Post stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a New York Post URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "oceanio-search",
     operation: "oceanio_search",
     path: "/v2/oceanio/search",
@@ -12803,13 +29071,53 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "offerup-search",
+    operation: "offerup_search",
+    path: "/v2/offerup/search",
+    methods: ["GET", "POST"],
+    summary: "OfferUp Search",
+    description:
+      "List OfferUp classifieds for a keyword or a search URL, with price and location.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or an OfferUp search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "olx-ad",
     operation: "olx_ad",
     path: "/v2/olx/ad",
     methods: ["GET", "POST"],
     summary: "OLX Ad",
     description:
-      "Read one OLX ad from its id or URL. You get the asking price, the city, and the seller name.",
+      "Read one OLX ad from its URL, including OLX Brazil. You get the price, the location, the seller, the attributes, and the Entrega Fácil and online payment flags.",
     params: [
       {
         name: "query",
@@ -12822,7 +29130,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: false,
         description:
-          "Ignored when query is a full URL. The host selects the country.",
+          "Ignored when query is a full URL. The host selects the country, for example br for olx.com.br.",
       },
       {
         name: "return_page_source",
@@ -12856,20 +29164,67 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
-    command: "olx-product",
-    operation: "olx_product",
-    path: "/v2/olx/product",
+    command: "olx-search",
+    operation: "olx_search",
+    path: "/v2/olx/search",
     methods: ["GET", "POST"],
-    summary: "OLX Product",
+    summary: "OLX Search",
     description:
-      "Read one OLX ad from its id or URL. You get the asking price, the city, and the seller name.",
+      "Search OLX by keyword in Brazil or seven other countries. Set region=br for OLX Brazil in reais, sort by newest, filter by price, Entrega Fácil or online payment. Region defaults to Poland.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
+        description: "Keyword or OLX search URL.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
         description:
-          "Full URL of the OLX listing page to retrieve. Must be a valid olx.com.br listing URL. Example 1:",
+          "Country code. Default pl. Ignored when query is a full URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number from 1. Page 2 does not repeat page 1 listing ids.",
+      },
+      {
+        name: "benefit",
+        type: "string",
+        required: false,
+        description:
+          "OLX Brazil only. Keep listings with one OLX Guarantee benefit. One value at a time.",
+      },
+      {
+        name: "sort",
+        type: "string",
+        required: false,
+        description:
+          "Order of the results. newest puts the latest listings first. Empty keeps the OLX relevance order.",
+      },
+      {
+        name: "min_price",
+        type: "number",
+        required: false,
+        description:
+          "Lowest price in the local currency. OLX Brazil filters whole reais, so decimals round down.",
+      },
+      {
+        name: "max_price",
+        type: "number",
+        required: false,
+        description:
+          "Highest price in the local currency. OLX Brazil filters whole reais, so decimals round up. Must not be below min_price.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "When true, return raw HTML.",
       },
       {
         name: "fields",
@@ -12897,73 +29252,177 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
-    command: "olx-search",
-    operation: "olx_search",
-    path: "/v2/olx/search",
+    command: "openhunts-product",
+    operation: "openhunts_product",
+    path: "/v2/openhunts/product",
     methods: ["GET", "POST"],
-    summary: "OLX Search",
+    summary: "OpenHunts Product",
     description:
-      "Search OLX Brazil classifieds by keyword and get title, price, location, seller type, and condition as structured JSON in real time.",
+      "Fetch one OpenHunts launch, including tagline, pricing, categories, platforms, and website.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "An OpenHunts project URL or slug.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "openhunts-search",
+    operation: "openhunts_search",
+    path: "/v2/openhunts/search",
+    methods: ["GET", "POST"],
+    summary: "OpenHunts Search",
+    description:
+      "List OpenHunts launches for the current week, a category page, trending, or a keyword.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
         description:
-          "Search keyword or phrase, as you would type it in the OLX search bar. Supports Portuguese terms for Brazilian inventory.",
+          "The OpenHunts homepage, a category URL, a trending URL, or a keyword.",
       },
       {
-        name: "category",
+        name: "fields",
         type: "string",
         required: false,
         description:
-          "OLX category slug to restrict results to a specific vertical. Common values:",
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
       },
       {
-        name: "state",
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "opisto-product",
+    operation: "opisto_product",
+    path: "/v2/opisto/product",
+    methods: ["GET", "POST"],
+    summary: "Opisto Product",
+    description:
+      "Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product URL or a numeric Opisto id. A search URL returns 400. A bare id uses region (default fr).",
+      },
+      {
+        name: "region",
         type: "string",
         required: false,
         description:
-          "Brazilian state abbreviation to filter results geographically.",
+          "Storefront when query is a bare id: fr (default), es or it. Ignored when query is a URL. Any other value returns 400.",
       },
       {
-        name: "city",
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.',
+      },
+      {
+        name: "fields",
         type: "string",
         required: false,
         description:
-          "City slug to narrow results to a specific municipality. Use lowercase with hyphens.",
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
       },
       {
-        name: "min_price",
-        type: "number",
+        name: "is_async",
+        type: "boolean",
         required: false,
-        description: "Minimum listing price in BRL.",
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
       },
       {
-        name: "max_price",
-        type: "number",
+        name: "soft_fail",
+        type: "boolean",
         required: false,
-        description: "Maximum listing price in BRL.",
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
       },
+    ],
+  },
+  {
+    command: "opisto-search",
+    operation: "opisto_search",
+    path: "/v2/opisto/search",
+    methods: ["GET", "POST"],
+    summary: "Opisto Search",
+    description:
+      "Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy.",
+    params: [
       {
-        name: "seller_type",
+        name: "query",
         type: "string",
-        required: false,
-        description: "Filter by seller type.",
-      },
-      {
-        name: "sort",
-        type: "string",
-        required: false,
-        description: "Sort order for results.",
-        default: "relevance",
+        required: true,
+        description:
+          "Keyword, or a full Opisto search URL. A product URL returns 400. A keyword is searched on region (default fr). A full URL selects its own market and region is ignored. URL-encode this value when it c…",
       },
       {
         name: "page",
         type: "number",
         required: false,
-        description: "Page number for paginated results. Default: 1.",
-        default: 1,
+        description:
+          "Page number, from 1. Overrides the page already present in the path (page-2 or pagina-2). Omit it to keep the URL page, or to request page 1 for a keyword.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Storefront for a keyword: fr (default), es or it. Ignored when query is a full URL. Any other value returns 400.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, returns { "result": "<html>" } instead of the parsed JSON. Default false.',
       },
       {
         name: "fields",
@@ -13099,20 +29558,108 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "ouestfrance-article",
+    operation: "ouestfrance_article",
+    path: "/v2/ouestfrance/article",
+    methods: ["GET", "POST"],
+    summary: "Ouest-France Article",
+    description:
+      "Read one Ouest-France story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Ouest-France article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "ouestfrance-search",
+    operation: "ouestfrance_search",
+    path: "/v2/ouestfrance/search",
+    methods: ["GET", "POST"],
+    summary: "Ouest-France Search",
+    description:
+      "List Ouest-France stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Ouest-France URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "ovoko-ad",
     operation: "ovoko_ad",
     path: "/v2/ovoko/ad",
     methods: ["GET", "POST"],
     summary: "Ovoko Ad",
     description:
-      "Extract an Ovoko listing from a SKU URL: price, currency, images, seller, quality, vehicle make, part numbers, and warranty.",
+      "Extract an Ovoko or RRR.lt used-part listing from its URL: price, currency, stock status, images, warranty, OEM codes, donor vehicle and seller.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
         description:
-          "Full Ovoko listing URL. The last path segment must be a SKU slug (example: qbb17557-95c827460c-porsche-macan-...) or a known product prefix.",
+          "Full Ovoko or RRR.lt listing URL, such as a Search results[].url. Ad does not search: an OEM number, a title or a SKU alone returns 400.",
       },
       {
         name: "fields",
@@ -13146,14 +29693,14 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Ovoko Search",
     description:
-      "Search Ovoko used-parts listings from a search URL and retrieve title, price, OEM codes, seller, vehicle text, and pagination.",
+      "Search Ovoko and RRR.lt used auto parts by OEM number or keywords from a search URL: listing SKU, URL, price, currency, OEM codes, seller, vehicle and pagination.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
         description:
-          "Full Ovoko search URL. Only search pages are accepted (not category, catalog, or offer pages).",
+          "Full Ovoko or RRR.lt search URL. Put the OEM number or keywords in q. A bare OEM number returns 400.",
       },
       {
         name: "fields",
@@ -13395,6 +29942,174 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "Search keyword to find Patreon creators.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "pcgamer-article",
+    operation: "pcgamer_article",
+    path: "/v2/pcgamer/article",
+    methods: ["GET", "POST"],
+    summary: "PC Gamer Article",
+    description:
+      "Read one PC Gamer story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "PC Gamer article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "pcgamer-search",
+    operation: "pcgamer_search",
+    path: "/v2/pcgamer/search",
+    methods: ["GET", "POST"],
+    summary: "PC Gamer Search",
+    description: "List PC Gamer stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a PC Gamer URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "peerlist-launch",
+    operation: "peerlist_launch",
+    path: "/v2/peerlist/launch",
+    methods: ["GET", "POST"],
+    summary: "Peerlist Launch",
+    description:
+      "Fetch one Peerlist project from its URL, handle/project/slug, or a slug listed in the current Launchpad week.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A Peerlist project URL, handle/project/slug, or a project slug from the current Launchpad week.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "peerlist-search",
+    operation: "peerlist_search",
+    path: "/v2/peerlist/search",
+    methods: ["GET", "POST"],
+    summary: "Peerlist Search",
+    description:
+      "List Peerlist Launchpad projects from a week URL, a category URL, or a keyword that filters the current week.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A keyword, or a Peerlist Launchpad URL. A keyword filters the current week. Put page on the URL.",
       },
       {
         name: "fields",
@@ -13864,6 +30579,170 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "polygon-article",
+    operation: "polygon_article",
+    path: "/v2/polygon/article",
+    methods: ["GET", "POST"],
+    summary: "Polygon Article",
+    description:
+      "Read one Polygon story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Polygon article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "polygon-search",
+    operation: "polygon_search",
+    path: "/v2/polygon/search",
+    methods: ["GET", "POST"],
+    summary: "Polygon Search",
+    description: "List Polygon stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Polygon URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "poshmark-product",
+    operation: "poshmark_product",
+    path: "/v2/poshmark/product",
+    methods: ["GET", "POST"],
+    summary: "Poshmark Product",
+    description: "Get one Poshmark listing from its URL or listing id.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Listing URL or a 24-character listing id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "poshmark-search",
+    operation: "poshmark_search",
+    path: "/v2/poshmark/search",
+    methods: ["GET", "POST"],
+    summary: "Poshmark Search",
+    description: "List Poshmark listings for a keyword or a search URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Poshmark search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "prnewswire-article",
     operation: "prnewswire_article",
     path: "/v2/prnewswire/article",
@@ -13993,6 +30872,93 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "propublica-article",
+    operation: "propublica_article",
+    path: "/v2/propublica/article",
+    methods: ["GET", "POST"],
+    summary: "ProPublica Article",
+    description:
+      "Read one ProPublica story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "ProPublica article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "propublica-search",
+    operation: "propublica_search",
+    path: "/v2/propublica/search",
+    methods: ["GET", "POST"],
+    summary: "ProPublica Search",
+    description:
+      "List ProPublica stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a ProPublica URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "proshop-product",
     operation: "proshop_product",
     path: "/v2/proshop/product",
@@ -14066,6 +31032,202 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description: 'When true, return the raw HTML as {"result": "..."}.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "puma-product",
+    operation: "puma_product",
+    path: "/v2/puma/product",
+    methods: ["GET", "POST"],
+    summary: "Puma Product",
+    description: "Read a Puma product from France or the United States.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product URL on eu.puma.com or us.puma.com, or a style number such as 399781.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Store country: fr (default) or us. Ignored when query is a full Puma URL.",
+        default: "fr",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "puma-search",
+    operation: "puma_search",
+    path: "/v2/puma/search",
+    methods: ["GET", "POST"],
+    summary: "Puma Search",
+    description: "Search Puma in France or the United States.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a search URL on eu.puma.com or us.puma.com.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "Store country: fr (default) or us. Ignored when query is a full Puma URL.",
+        default: "fr",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Only the first page exists.",
+        default: 1,
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "quoka-ad",
+    operation: "quoka_ad",
+    path: "/v2/quoka/ad",
+    methods: ["GET", "POST"],
+    summary: "Quoka Ad",
+    description:
+      "Read one Quoka ad, including its price, location, date, description, images, and seller.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Quoka ad URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "quoka-search",
+    operation: "quoka_search",
+    path: "/v2/quoka/search",
+    methods: ["GET", "POST"],
+    summary: "Quoka Search",
+    description:
+      "List Quoka classifieds for a keyword or a search URL, with price, location, and the date the card shows.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Quoka search URL.",
       },
       {
         name: "fields",
@@ -14620,6 +31782,529 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "reporterre-article",
+    operation: "reporterre_article",
+    path: "/v2/reporterre/article",
+    methods: ["GET", "POST"],
+    summary: "Reporterre Article",
+    description:
+      "Read one Reporterre story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Reporterre article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "reporterre-search",
+    operation: "reporterre_search",
+    path: "/v2/reporterre/search",
+    methods: ["GET", "POST"],
+    summary: "Reporterre Search",
+    description: "List Reporterre stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Reporterre URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "repubblica-article",
+    operation: "repubblica_article",
+    path: "/v2/repubblica/article",
+    methods: ["GET", "POST"],
+    summary: "la Repubblica Article",
+    description:
+      "Read one la Repubblica story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "la Repubblica article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "repubblica-search",
+    operation: "repubblica_search",
+    path: "/v2/repubblica/search",
+    methods: ["GET", "POST"],
+    summary: "la Repubblica Search",
+    description:
+      "List la Repubblica stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a la Repubblica URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "responsiblestatecraft-article",
+    operation: "responsiblestatecraft_article",
+    path: "/v2/responsiblestatecraft/article",
+    methods: ["GET", "POST"],
+    summary: "Responsible Statecraft Article",
+    description:
+      "Read one Responsible Statecraft story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Responsible Statecraft article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "responsiblestatecraft-search",
+    operation: "responsiblestatecraft_search",
+    path: "/v2/responsiblestatecraft/search",
+    methods: ["GET", "POST"],
+    summary: "Responsible Statecraft Search",
+    description:
+      "List Responsible Statecraft stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Responsible Statecraft URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "restaurantdive-article",
+    operation: "restaurantdive_article",
+    path: "/v2/restaurantdive/article",
+    methods: ["GET", "POST"],
+    summary: "Restaurant Dive Article",
+    description:
+      "Read one Restaurant Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Restaurant Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "restaurantdive-search",
+    operation: "restaurantdive_search",
+    path: "/v2/restaurantdive/search",
+    methods: ["GET", "POST"],
+    summary: "Restaurant Dive Search",
+    description:
+      "List Restaurant Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Restaurant Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "retaildive-article",
+    operation: "retaildive_article",
+    path: "/v2/retaildive/article",
+    methods: ["GET", "POST"],
+    summary: "Retail Dive Article",
+    description:
+      "Read one Retail Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Retail Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "retaildive-search",
+    operation: "retaildive_search",
+    path: "/v2/retaildive/search",
+    methods: ["GET", "POST"],
+    summary: "Retail Dive Search",
+    description: "List Retail Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Retail Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "reuters-article",
+    operation: "reuters_article",
+    path: "/v2/reuters/article",
+    methods: ["GET", "POST"],
+    summary: "Reuters Article",
+    description:
+      "Fetch one Reuters story, with the headline, dates, author, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Reuters story URL. The path ends with the filing day.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "reuters-search",
+    operation: "reuters_search",
+    path: "/v2/reuters/search",
+    methods: ["GET", "POST"],
+    summary: "Reuters Search",
+    description:
+      "List Reuters stories for a keyword or a site-search URL, with the section and the time on the card.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Reuters site-search URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number. Only page 1 is readable. The site turns results with a button, not a URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "reverb-product",
     operation: "reverb_product",
     path: "/v2/reverb/product",
@@ -14774,7 +32459,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Rexel Search",
     description:
-      "Search Rexel France by keyword, EAN or search URL. Returns product cards and pagination via browser rendering.",
+      "Search Rexel France by keyword, EAN or search URL. Returns product cards and pagination.",
     params: [
       {
         name: "query",
@@ -14792,7 +32477,93 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "return_page_source",
         type: "boolean",
         required: false,
-        description: "When true, return rendered HTML instead of JSON.",
+        description: "When true, return the page HTML instead of JSON.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rfi-article",
+    operation: "rfi_article",
+    path: "/v2/rfi/article",
+    methods: ["GET", "POST"],
+    summary: "RFI Article",
+    description:
+      "Read one RFI story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "RFI article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rfi-search",
+    operation: "rfi_search",
+    path: "/v2/rfi/search",
+    methods: ["GET", "POST"],
+    summary: "RFI Search",
+    description: "List RFI stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a RFI URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -14892,6 +32663,157 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description: "Optional. Default false.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rockpapershotgun-article",
+    operation: "rockpapershotgun_article",
+    path: "/v2/rockpapershotgun/article",
+    methods: ["GET", "POST"],
+    summary: "Rock Paper Shotgun Article",
+    description:
+      "Read one Rock Paper Shotgun story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Rock Paper Shotgun article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rockpapershotgun-search",
+    operation: "rockpapershotgun_search",
+    path: "/v2/rockpapershotgun/search",
+    methods: ["GET", "POST"],
+    summary: "Rock Paper Shotgun Search",
+    description:
+      "List Rock Paper Shotgun stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Rock Paper Shotgun URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "royalcaribbean-search",
+    operation: "royalcaribbean_search",
+    path: "/v2/royalcaribbean/search",
+    methods: ["GET", "POST"],
+    summary: "Royal Caribbean Search",
+    description:
+      "Search Royal Caribbean cruises in a country market and return itinerary cards with the average price per person.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "A royalcaribbean.com/cruises URL. Blank opens the market selected by locale.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        required: false,
+        description:
+          "Market. en_US (default), en_GB, en_AU, en_CA, en_IE, de_DE, fr_FR, it_IT, or nl_NL.",
+        default: "en_US",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page number. The rendered listing is the first window of 10. A value above 1 returns 404.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the rendered HTML instead of the parsed search.",
         default: false,
       },
       {
@@ -15023,6 +32945,645 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "rtbf-article",
+    operation: "rtbf_article",
+    path: "/v2/rtbf/article",
+    methods: ["GET", "POST"],
+    summary: "RTBF Article",
+    description:
+      "Read one RTBF story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "RTBF article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rtbf-search",
+    operation: "rtbf_search",
+    path: "/v2/rtbf/search",
+    methods: ["GET", "POST"],
+    summary: "RTBF Search",
+    description:
+      "List RTBF stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a RTBF URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rts-article",
+    operation: "rts_article",
+    path: "/v2/rts/article",
+    methods: ["GET", "POST"],
+    summary: "RTS Article",
+    description:
+      "Read one RTS story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "RTS article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rts-search",
+    operation: "rts_search",
+    path: "/v2/rts/search",
+    methods: ["GET", "POST"],
+    summary: "RTS Search",
+    description:
+      "List RTS stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a RTS URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rusi-article",
+    operation: "rusi_article",
+    path: "/v2/rusi/article",
+    methods: ["GET", "POST"],
+    summary: "RUSI Article",
+    description:
+      "Read one RUSI story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "RUSI article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "rusi-search",
+    operation: "rusi_search",
+    path: "/v2/rusi/search",
+    methods: ["GET", "POST"],
+    summary: "RUSI Search",
+    description: "List RUSI stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a RUSI URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "saashub-alternatives",
+    operation: "saashub_alternatives",
+    path: "/v2/saashub/alternatives",
+    methods: ["GET", "POST"],
+    summary: "SaaSHub Alternatives",
+    description: "List the alternatives SaaSHub shows for a product.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Product slug or SaaSHub URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "saashub-product",
+    operation: "saashub_product",
+    path: "/v2/saashub/product",
+    methods: ["GET", "POST"],
+    summary: "SaaSHub Product",
+    description:
+      "Read one SaaSHub product, including its tagline, categories, features, and screenshots.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Product slug or SaaSHub URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "saashub-search",
+    operation: "saashub_search",
+    path: "/v2/saashub/search",
+    methods: ["GET", "POST"],
+    summary: "SaaSHub Search",
+    description: "Search SaaSHub software by keyword, slug, or product URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword, product slug, or SaaSHub URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "scmp-article",
+    operation: "scmp_article",
+    path: "/v2/scmp/article",
+    methods: ["GET", "POST"],
+    summary: "South China Morning Post Article",
+    description:
+      "Read one South China Morning Post story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "South China Morning Post article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "scmp-search",
+    operation: "scmp_search",
+    path: "/v2/scmp/search",
+    methods: ["GET", "POST"],
+    summary: "South China Morning Post Search",
+    description:
+      "List South China Morning Post stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a South China Morning Post URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "scotusblog-article",
+    operation: "scotusblog_article",
+    path: "/v2/scotusblog/article",
+    methods: ["GET", "POST"],
+    summary: "SCOTUSblog Article",
+    description:
+      "Read one SCOTUSblog story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "SCOTUSblog article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "scotusblog-search",
+    operation: "scotusblog_search",
+    path: "/v2/scotusblog/search",
+    methods: ["GET", "POST"],
+    summary: "SCOTUSblog Search",
+    description: "List SCOTUSblog stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a SCOTUSblog URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "securityweek-article",
+    operation: "securityweek_article",
+    path: "/v2/securityweek/article",
+    methods: ["GET", "POST"],
+    summary: "SecurityWeek Article",
+    description:
+      "Read one SecurityWeek story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "SecurityWeek article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "securityweek-search",
+    operation: "securityweek_search",
+    path: "/v2/securityweek/search",
+    methods: ["GET", "POST"],
+    summary: "SecurityWeek Search",
+    description: "List SecurityWeek stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a SecurityWeek URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "seek-job",
     operation: "seek_job",
     path: "/v2/seek/job",
@@ -15111,6 +33672,93 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "seekingalpha-article",
+    operation: "seekingalpha_article",
+    path: "/v2/seekingalpha/article",
+    methods: ["GET", "POST"],
+    summary: "Seeking Alpha Article",
+    description:
+      "Read one Seeking Alpha story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Seeking Alpha article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "seekingalpha-search",
+    operation: "seekingalpha_search",
+    path: "/v2/seekingalpha/search",
+    methods: ["GET", "POST"],
+    summary: "Seeking Alpha Search",
+    description: "List Seeking Alpha stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Seeking Alpha URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "seloger-agency",
     operation: "seloger_agency",
     path: "/v2/seloger/agency",
@@ -15123,7 +33771,8 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "query",
         type: "string",
         required: true,
-        description: "A valid SeLoger agency profile URL.",
+        description:
+          "A SeLoger agency profile URL (for example provider.profile_url from a search result), a SeLoger agency ID or a legacy numeric agency ID.",
       },
       {
         name: "fields",
@@ -15157,20 +33806,20 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "SeLoger Agency Rent",
     description:
-      "Retrieve paginated rental property listings published by a specific SeLoger agency using its numeric agency ID.",
+      "Retrieve paginated rental listings published by a SeLoger agency from its agency ID, profile URL or legacy numeric ID.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
-        description: "A valid SeLoger agency ID.",
+        description: "The SeLoger agency to list, as one of:",
       },
       {
         name: "page",
         type: "number",
         required: false,
         description:
-          "Page number for paginating through the agency's rental listings.",
+          "Page number, 20 listings per page. A page past the last one returns an empty results array.",
         default: 1,
       },
       {
@@ -15205,20 +33854,20 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "SeLoger Agency Sale",
     description:
-      "Retrieve paginated sale property listings published by a specific SeLoger agency using its numeric agency ID.",
+      "Retrieve paginated for-sale listings published by a SeLoger agency from its agency ID, profile URL or legacy numeric ID.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
-        description: "A valid SeLoger agency ID.",
+        description: "The SeLoger agency to list, as one of:",
       },
       {
         name: "page",
         type: "number",
         required: false,
         description:
-          "Page number for paginating through the agency's sale listings.",
+          "Page number, 20 listings per page. A page past the last one returns an empty results array.",
         default: 1,
       },
       {
@@ -15259,7 +33908,8 @@ export const COMMANDS: readonly CommandDefinition[] = [
         name: "query",
         type: "string",
         required: true,
-        description: "A valid SeLoger property listing URL.",
+        description:
+          "A SeLoger property listing URL, for example the url field of a search result whose portal is seloger.",
       },
       {
         name: "return_page_source",
@@ -15308,7 +33958,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description:
-          "A valid SeLoger search results URL. Any SeLoger search page URL with filters is supported: location, property type, price range, surface, and number of rooms can all be embedded in the URL.",
+          "A SeLoger search results URL. Run a search on seloger.com and copy the URL of the results page: location, property type, price, surface and rooms filters are all applied.",
       },
       {
         name: "return_page_source",
@@ -15432,6 +34082,85 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description: "Return the rendered HTML instead of JSON.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "shein-product",
+    operation: "shein_product",
+    path: "/v2/shein/product",
+    methods: ["GET", "POST"],
+    summary: "SHEIN Product",
+    description:
+      "Retrieve one SHEIN product, including price, images, sizes, and recent reviews.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "SHEIN product URL or goods id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "shein-search",
+    operation: "shein_search",
+    path: "/v2/shein/search",
+    methods: ["GET", "POST"],
+    summary: "SHEIN Search",
+    description: "List SHEIN products for a keyword or a search URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a SHEIN search URL.",
       },
       {
         name: "fields",
@@ -15684,6 +34413,94 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "si-article",
+    operation: "si_article",
+    path: "/v2/si/article",
+    methods: ["GET", "POST"],
+    summary: "Sports Illustrated Article",
+    description:
+      "Read one Sports Illustrated story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Sports Illustrated article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "si-search",
+    operation: "si_search",
+    path: "/v2/si/search",
+    methods: ["GET", "POST"],
+    summary: "Sports Illustrated Search",
+    description:
+      "List Sports Illustrated stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Sports Illustrated URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "similarweb-domain",
     operation: "similarweb_domain",
     path: "/v2/similarweb/domain",
@@ -15766,6 +34583,297 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "skruvat-product",
+    operation: "skruvat_product",
+    path: "/v2/skruvat/product",
+    methods: ["GET", "POST"],
+    summary: "Skruvat Product",
+    description:
+      "One Skruvat product. query is the product URL, or a path when region is se, no, dk, or fi. The object is flat and uses the same fields as a search result. Prices stay in the shop currency.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product URL, or a path on the shop selected by region. Example: https://www.skruvat.se/reservdelar/filter-service/oljefilter/oljefilter-p1183559",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Shop country when query is a path: se, no, dk, or fi. Default se. Example: se",
+        default: "se",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed product. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "skruvat-search",
+    operation: "skruvat_search",
+    path: "/v2/skruvat/search",
+    methods: ["GET", "POST"],
+    summary: "Skruvat Search",
+    description:
+      "Car parts search on Skruvat. query is a keyword such as oljefilter, or a search URL. region is se, no, dk, or fi. page starts at 1. Prices stay in the shop currency.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Part keyword or a Skruvat search URL. Example: oljefilter",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description: "Shop country: se, no, dk, or fi. Default se. Example: se",
+        default: "se",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed listing. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "slate-article",
+    operation: "slate_article",
+    path: "/v2/slate/article",
+    methods: ["GET", "POST"],
+    summary: "Slate Article",
+    description:
+      "Read one Slate story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Slate article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "slate-search",
+    operation: "slate_search",
+    path: "/v2/slate/search",
+    methods: ["GET", "POST"],
+    summary: "Slate Search",
+    description: "List Slate stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Slate URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "smh-article",
+    operation: "smh_article",
+    path: "/v2/smh/article",
+    methods: ["GET", "POST"],
+    summary: "Sydney Morning Herald Article",
+    description:
+      "Read one Sydney Morning Herald story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Sydney Morning Herald article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "smh-search",
+    operation: "smh_search",
+    path: "/v2/smh/search",
+    methods: ["GET", "POST"],
+    summary: "Sydney Morning Herald Search",
+    description:
+      "List Sydney Morning Herald stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Sydney Morning Herald URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "snapeda-product",
     operation: "snapeda_product",
     path: "/v2/snapeda/product",
@@ -15819,7 +34927,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "SnapEDA Search",
     description:
-      "SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination via browser rendering.",
+      "SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination.",
     params: [
       {
         name: "query",
@@ -15839,7 +34947,141 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "boolean",
         required: false,
         description:
-          'When true, return the raw rendered HTML as {"result": "..."} instead of structured JSON. Defaults to false.',
+          'When true, return the raw search response as {"result": "..."} instead of structured JSON. Defaults to false.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "spiegel-article",
+    operation: "spiegel_article",
+    path: "/v2/spiegel/article",
+    methods: ["GET", "POST"],
+    summary: "Der Spiegel Article",
+    description:
+      "Read one Der Spiegel story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Der Spiegel article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "spiegel-search",
+    operation: "spiegel_search",
+    path: "/v2/spiegel/search",
+    methods: ["GET", "POST"],
+    summary: "Der Spiegel Search",
+    description:
+      "List Der Spiegel stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Der Spiegel URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "stadiumgoods-product",
+    operation: "stadiumgoods_product",
+    path: "/v2/stadiumgoods/product",
+    methods: ["GET", "POST"],
+    summary: "Stadium Goods Product",
+    description: "Read a Stadium Goods product by handle or URL.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product handle, for example 9060-triple-black-140077, or a stadiumgoods.com product URL.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the Shopify JSON instead of the parsed product.",
+        default: false,
       },
       {
         name: "fields",
@@ -16037,6 +35279,93 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "statnews-article",
+    operation: "statnews_article",
+    path: "/v2/statnews/article",
+    methods: ["GET", "POST"],
+    summary: "STAT News Article",
+    description:
+      "Read one STAT News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "STAT News article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "statnews-search",
+    operation: "statnews_search",
+    path: "/v2/statnews/search",
+    methods: ["GET", "POST"],
+    summary: "STAT News Search",
+    description:
+      "List STAT News stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a STAT News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "stats",
     operation: "stats",
     path: "/v2/stats",
@@ -16058,6 +35387,113 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "Specific endpoint to check, for example /v2/website/crawler. If you also pass engine, use an endpoint from that API.",
+      },
+    ],
+  },
+  {
+    command: "steam-product",
+    operation: "steam_product",
+    path: "/v2/steam/product",
+    methods: ["GET", "POST"],
+    summary: "Steam Product",
+    description:
+      "Read a Steam app, including the base price and the other editions.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "App id or a store.steampowered.com app URL.",
+      },
+      {
+        name: "cc",
+        type: "string",
+        required: false,
+        description:
+          "Optional two-letter country code. us returns dollars and gb returns pounds.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "steam-search",
+    operation: "steam_search",
+    path: "/v2/steam/search",
+    methods: ["GET", "POST"],
+    summary: "Steam Search",
+    description: "Search the Steam store and return priced game cards.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a store.steampowered.com search URL.",
+      },
+      {
+        name: "cc",
+        type: "string",
+        required: false,
+        description:
+          "Optional two-letter country code. us returns dollars and gb returns pounds.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed JSON.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
       },
     ],
   },
@@ -16183,7 +35619,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: false,
         description: "Sort order for trending results.",
-        default: "featured",
+        default: "release_date",
       },
       {
         name: "country",
@@ -16191,6 +35627,94 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description: "Country code for localized trending data.",
         default: "US",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "straitstimes-article",
+    operation: "straitstimes_article",
+    path: "/v2/straitstimes/article",
+    methods: ["GET", "POST"],
+    summary: "The Straits Times Article",
+    description:
+      "Read one The Straits Times story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Straits Times article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "straitstimes-search",
+    operation: "straitstimes_search",
+    path: "/v2/straitstimes/search",
+    methods: ["GET", "POST"],
+    summary: "The Straits Times Search",
+    description:
+      "List The Straits Times stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Straits Times URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -16281,6 +35805,252 @@ export const COMMANDS: readonly CommandDefinition[] = [
         description:
           "Optional. Only page 1 returns events. Example: 1. Page 2 and above return 404 because the search document has no further page.",
         default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "subito-ad",
+    operation: "subito_ad",
+    path: "/v2/subito/ad",
+    methods: ["GET", "POST"],
+    summary: "Subito Ad",
+    description:
+      "Read one Subito ad from its URL, including price, place, and the published timestamp.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Subito ad URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "subito-search",
+    operation: "subito_search",
+    path: "/v2/subito/search",
+    methods: ["GET", "POST"],
+    summary: "Subito Search",
+    description:
+      "List Subito classifieds for a keyword or a search URL, with price, place, and the published date.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Subito search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "supplychaindive-article",
+    operation: "supplychaindive_article",
+    path: "/v2/supplychaindive/article",
+    methods: ["GET", "POST"],
+    summary: "Supply Chain Dive Article",
+    description:
+      "Read one Supply Chain Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Supply Chain Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "supplychaindive-search",
+    operation: "supplychaindive_search",
+    path: "/v2/supplychaindive/search",
+    methods: ["GET", "POST"],
+    summary: "Supply Chain Dive Search",
+    description:
+      "List Supply Chain Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Supply Chain Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "taaft-search",
+    operation: "taaft_search",
+    path: "/v2/taaft/search",
+    methods: ["GET", "POST"],
+    summary: "There's An AI For That Search",
+    description: "Search There's An AI For That for AI tools on a task.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or task URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "taaft-tool",
+    operation: "taaft_tool",
+    path: "/v2/taaft/tool",
+    methods: ["GET", "POST"],
+    summary: "There's An AI For That Tool",
+    description: "Read one AI tool from There's An AI For That.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Tool slug or tool URL.",
       },
       {
         name: "fields",
@@ -16521,13 +36291,100 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "techcrunch-article",
+    operation: "techcrunch_article",
+    path: "/v2/techcrunch/article",
+    methods: ["GET", "POST"],
+    summary: "TechCrunch Article",
+    description:
+      "Read one TechCrunch story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "TechCrunch article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "techcrunch-search",
+    operation: "techcrunch_search",
+    path: "/v2/techcrunch/search",
+    methods: ["GET", "POST"],
+    summary: "TechCrunch Search",
+    description:
+      "List TechCrunch stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a TechCrunch URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "ted-notice",
     operation: "ted_notice",
     path: "/v2/ted/notice",
     methods: ["GET", "POST"],
     summary: "TED Notice",
     description:
-      "TED notice profile: buyer, lots, deadline, value and documents (1 credit).",
+      "TED notice profile: buyer, lots, deadline, value and documents (100 credits).",
     params: [
       {
         name: "query",
@@ -16567,7 +36424,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "TED Search",
     description:
-      "Search TED procurement notices by keyword or filters. Returns notice cards and pagination (1 credit).",
+      "Search TED procurement notices by keyword or filters. Returns notice cards and pagination (100 credits).",
     params: [
       {
         name: "query",
@@ -16744,6 +36601,286 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "thansen-product",
+    operation: "thansen_product",
+    path: "/v2/thansen/product",
+    methods: ["GET", "POST"],
+    summary: "Thansen Product",
+    description:
+      "One car part from thansen.dk. query is the full product URL. Prices stay in Danish kroner.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full thansen.dk product URL. Example: https://www.thansen.dk/bil/reservedele/oliefilter/oliefilter/n-241938308/pn-241184421",
+        default:
+          "https://www.thansen.dk/bil/reservedele/oliefilter/oliefilter/n-241938308/pn-241184421",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed part. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thansen-search",
+    operation: "thansen_search",
+    path: "/v2/thansen/search",
+    methods: ["GET", "POST"],
+    summary: "Thansen Search",
+    description:
+      "Car parts and accessories on thansen.dk. query is a parts keyword such as oliefilter, or a full search URL. page starts at 1.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Parts keyword or a thansen.dk search URL. Example: oliefilter",
+        default: "oliefilter",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 1",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed parts. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theconversation-article",
+    operation: "theconversation_article",
+    path: "/v2/theconversation/article",
+    methods: ["GET", "POST"],
+    summary: "The Conversation Article",
+    description:
+      "Read one The Conversation story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Conversation article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theconversation-search",
+    operation: "theconversation_search",
+    path: "/v2/theconversation/search",
+    methods: ["GET", "POST"],
+    summary: "The Conversation Search",
+    description:
+      "List The Conversation stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Conversation URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thediplomat-article",
+    operation: "thediplomat_article",
+    path: "/v2/thediplomat/article",
+    methods: ["GET", "POST"],
+    summary: "The Diplomat Article",
+    description:
+      "Read one The Diplomat story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Diplomat article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thediplomat-search",
+    operation: "thediplomat_search",
+    path: "/v2/thediplomat/search",
+    methods: ["GET", "POST"],
+    summary: "The Diplomat Search",
+    description: "List The Diplomat stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Diplomat URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "thefork-restaurant",
     operation: "thefork_restaurant",
     path: "/v2/thefork/restaurant",
@@ -16797,6 +36934,702 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "Full TheFork search or city listing URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theguardian-article",
+    operation: "theguardian_article",
+    path: "/v2/theguardian/article",
+    methods: ["GET", "POST"],
+    summary: "The Guardian Article",
+    description:
+      "Read one The Guardian story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Guardian article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theguardian-search",
+    operation: "theguardian_search",
+    path: "/v2/theguardian/search",
+    methods: ["GET", "POST"],
+    summary: "The Guardian Search",
+    description:
+      "List The Guardian stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Guardian URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thehackernews-article",
+    operation: "thehackernews_article",
+    path: "/v2/thehackernews/article",
+    methods: ["GET", "POST"],
+    summary: "The Hacker News Article",
+    description:
+      "Read one The Hacker News story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Hacker News article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thehackernews-search",
+    operation: "thehackernews_search",
+    path: "/v2/thehackernews/search",
+    methods: ["GET", "POST"],
+    summary: "The Hacker News Search",
+    description:
+      "List The Hacker News stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Hacker News URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thehill-article",
+    operation: "thehill_article",
+    path: "/v2/thehill/article",
+    methods: ["GET", "POST"],
+    summary: "The Hill Article",
+    description:
+      "Read one The Hill story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Hill article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thehill-search",
+    operation: "thehill_search",
+    path: "/v2/thehill/search",
+    methods: ["GET", "POST"],
+    summary: "The Hill Search",
+    description: "List The Hill stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a The Hill URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thehindu-article",
+    operation: "thehindu_article",
+    path: "/v2/thehindu/article",
+    methods: ["GET", "POST"],
+    summary: "The Hindu Article",
+    description:
+      "Read one The Hindu story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Hindu article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "thehindu-search",
+    operation: "thehindu_search",
+    path: "/v2/thehindu/search",
+    methods: ["GET", "POST"],
+    summary: "The Hindu Search",
+    description:
+      "List The Hindu stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a The Hindu URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theintercept-article",
+    operation: "theintercept_article",
+    path: "/v2/theintercept/article",
+    methods: ["GET", "POST"],
+    summary: "The Intercept Article",
+    description:
+      "Read one The Intercept story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Intercept article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theintercept-search",
+    operation: "theintercept_search",
+    path: "/v2/theintercept/search",
+    methods: ["GET", "POST"],
+    summary: "The Intercept Search",
+    description: "List The Intercept stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Intercept URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "therealdeal-article",
+    operation: "therealdeal_article",
+    path: "/v2/therealdeal/article",
+    methods: ["GET", "POST"],
+    summary: "The Real Deal Article",
+    description:
+      "Read one The Real Deal story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Real Deal article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "therealdeal-search",
+    operation: "therealdeal_search",
+    path: "/v2/therealdeal/search",
+    methods: ["GET", "POST"],
+    summary: "The Real Deal Search",
+    description: "List The Real Deal stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Real Deal URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "therecord-article",
+    operation: "therecord_article",
+    path: "/v2/therecord/article",
+    methods: ["GET", "POST"],
+    summary: "The Record Article",
+    description:
+      "Read one The Record story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Record article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "therecord-search",
+    operation: "therecord_search",
+    path: "/v2/therecord/search",
+    methods: ["GET", "POST"],
+    summary: "The Record Search",
+    description: "List The Record stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a The Record URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theverge-article",
+    operation: "theverge_article",
+    path: "/v2/theverge/article",
+    methods: ["GET", "POST"],
+    summary: "The Verge Article",
+    description:
+      "Read one The Verge story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Verge article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "theverge-search",
+    operation: "theverge_search",
+    path: "/v2/theverge/search",
+    methods: ["GET", "POST"],
+    summary: "The Verge Search",
+    description:
+      "List The Verge stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a The Verge URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -16993,13 +37826,109 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "tiktok-post-info",
+    operation: "tiktok_post_info",
+    path: "/v2/tiktok/post/info",
+    methods: ["GET", "POST"],
+    summary: "TikTok Post",
+    description:
+      "One TikTok video. query is the full video URL, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. The response includes the description, author, cover, duration, music, and the counts the page publishes.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full video URL on tiktok.com, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. Default is empty, which is rejected. Example: https://www.tiktok.com/@oddanimalspecimens/video/719820…",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed video. Default false. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tiktok-user-info",
+    operation: "tiktok_user_info",
+    path: "/v2/tiktok/user/info",
+    methods: ["GET", "POST"],
+    summary: "TikTok User Info",
+    description:
+      "One TikTok profile. query is a handle, @handle, or the profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is not a handle. The response includes the name, bio, website, followers, following, likes, and video count.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "TikTok handle, @handle, or profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is rejected.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the page HTML instead of the parsed profile. Default false. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "tiktoktopads-ad",
     operation: "tiktoktopads_ad",
     path: "/v2/tiktoktopads/ad",
     methods: ["GET", "POST"],
     summary: "TikTok Top Ads Ad",
     description:
-      "Get one TikTok Creative Center Top Ad by URL or id: creative, landing page, CTR, and engagement (1 credit).",
+      "Get one TikTok Creative Center Top Ad by URL or id: creative, landing page, CTR, and engagement (100 credits).",
     params: [
       {
         name: "query",
@@ -17039,7 +37968,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "TikTok Top Ads Search",
     description:
-      "Search TikTok Creative Center Top Ads by region, objective, period, and keyword. Returns ad cards and pagination (1 credit).",
+      "Search TikTok Creative Center Top Ads by region, objective, period, and keyword. Returns ad cards and pagination (100 credits).",
     params: [
       {
         name: "query",
@@ -17095,6 +38024,359 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "number",
         required: false,
         description: "Page size (max 20).",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "time-article",
+    operation: "time_article",
+    path: "/v2/time/article",
+    methods: ["GET", "POST"],
+    summary: "Time Article",
+    description:
+      "Read one Time story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Time article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "time-search",
+    operation: "time_search",
+    path: "/v2/time/search",
+    methods: ["GET", "POST"],
+    summary: "Time Search",
+    description: "List Time stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Time URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "timesofindia-article",
+    operation: "timesofindia_article",
+    path: "/v2/timesofindia/article",
+    methods: ["GET", "POST"],
+    summary: "The Times of India Article",
+    description:
+      "Read one The Times of India story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Times of India article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "timesofindia-search",
+    operation: "timesofindia_search",
+    path: "/v2/timesofindia/search",
+    methods: ["GET", "POST"],
+    summary: "The Times of India Search",
+    description:
+      "List The Times of India stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Times of India URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tinylaunch-product",
+    operation: "tinylaunch_product",
+    path: "/v2/tinylaunch/product",
+    methods: ["GET", "POST"],
+    summary: "TinyLaunch Product",
+    description:
+      "Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A TinyLaunch launch URL or id-slug.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tinylaunch-search",
+    operation: "tinylaunch_search",
+    path: "/v2/tinylaunch/search",
+    methods: ["GET", "POST"],
+    summary: "TinyLaunch Search",
+    description:
+      "List TinyLaunch launches for the current period, a past week, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A TinyLaunch homepage, a week archive URL, or a keyword.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tori-ad",
+    operation: "tori_ad",
+    path: "/v2/tori/ad",
+    methods: ["GET", "POST"],
+    summary: "Tori Ad",
+    description:
+      "One Tori classified. query is the full ad URL from a search result.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full ad URL. Example: https://www.tori.fi/recommerce/forsale/item/48144933",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed ad",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tori-search",
+    operation: "tori_search",
+    path: "/v2/tori/search",
+    methods: ["GET", "POST"],
+    summary: "Tori Search",
+    description:
+      "Tori classifieds search. query is a keyword such as pyora, or a results URL. page starts at 1. Tori, the Finnish general for-sale marketplace at /recommerce/forsale. Vehicle sections are not searched.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a full results URL. Example: pyora",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed listing",
       },
       {
         name: "fields",
@@ -17216,6 +38498,104 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "tradera-ad",
+    operation: "tradera_ad",
+    path: "/v2/tradera/ad",
+    methods: ["GET", "POST"],
+    summary: "Tradera Ad",
+    description: "One Tradera ad. query is the full item URL from search.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full tradera.com ad URL. Example: https://www.tradera.com/item/340775/763632389/fonsterlampa-taklampa-med-dekorativ-led-lampa-och-massingsfargad-sockel",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed object",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tradera-search",
+    operation: "tradera_search",
+    path: "/v2/tradera/search",
+    methods: ["GET", "POST"],
+    summary: "Tradera Search",
+    description:
+      "Auctions and buy-now ads on tradera.com. query is a keyword such as lampa, or a full search URL. page starts at 1 and maps to paging.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a tradera.com search URL. Example: lampa",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed object",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "trustpilot-company-info",
     operation: "trustpilot_company_info",
     path: "/v2/trustpilot/company/info",
@@ -17229,6 +38609,343 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "A Trustpilot company URL or domain name.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tutti-ad",
+    operation: "tutti_ad",
+    path: "/v2/tutti/ad",
+    methods: ["GET", "POST"],
+    summary: "Tutti Ad",
+    description:
+      "Read one Tutti ad, including price, location, and the published timestamp.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Tutti ad URL or numeric listing id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tutti-search",
+    operation: "tutti_search",
+    path: "/v2/tutti/search",
+    methods: ["GET", "POST"],
+    summary: "Tutti Search",
+    description:
+      "List Tutti classifieds from a search URL, with price, location, and the published timestamp.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Tutti search URL. A bare keyword is accepted only when Tutti filters the page.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tweedehands-ad",
+    operation: "tweedehands_ad",
+    path: "/v2/tweedehands/ad",
+    methods: ["GET", "POST"],
+    summary: "2dehands Ad",
+    description:
+      "Read one 2dehands ad, including its price, location, date, description, images, and seller.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "2dehands ad URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "tweedehands-search",
+    operation: "tweedehands_search",
+    path: "/v2/tweedehands/search",
+    methods: ["GET", "POST"],
+    summary: "2dehands Search",
+    description:
+      "List 2dehands classifieds for a keyword or a search URL, with price, location, and the date the card shows.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a 2dehands search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "uneed-alternatives",
+    operation: "uneed_alternatives",
+    path: "/v2/uneed/alternatives",
+    methods: ["GET", "POST"],
+    summary: "Uneed Alternatives",
+    description:
+      "List the alternatives written up on an Uneed alternatives page.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Alternatives page URL or slug.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "uneed-product",
+    operation: "uneed_product",
+    path: "/v2/uneed/product",
+    methods: ["GET", "POST"],
+    summary: "Uneed Product",
+    description:
+      "Retrieve one Uneed product, including its description, maker, images, and similar products.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Uneed product URL or slug.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "uneed-search",
+    operation: "uneed_search",
+    path: "/v2/uneed/search",
+    methods: ["GET", "POST"],
+    summary: "Uneed Search",
+    description:
+      "List Uneed products from the daily homepage or from a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Homepage URL for the products launching that day, or a keyword.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "uniqlo-product",
+    operation: "uniqlo_product",
+    path: "/v2/uniqlo/product",
+    methods: ["GET", "POST"],
+    summary: "Uniqlo Product",
+    description: "Read a Uniqlo product for the UK or France.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Product id such as E494543-000, or a uniqlo.com product URL.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description:
+          "UK or FR. A URL on /uk/ or /fr/ selects the market itself.",
+        default: "UK",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the commerce JSON instead of the parsed product.",
+        default: false,
       },
       {
         name: "fields",
@@ -17633,6 +39350,455 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "usatoday-article",
+    operation: "usatoday_article",
+    path: "/v2/usatoday/article",
+    methods: ["GET", "POST"],
+    summary: "USA Today Article",
+    description:
+      "Read one USA Today story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "USA Today article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "usatoday-search",
+    operation: "usatoday_search",
+    path: "/v2/usatoday/search",
+    methods: ["GET", "POST"],
+    summary: "USA Today Search",
+    description:
+      "List USA Today stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a USA Today URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "utilitydive-article",
+    operation: "utilitydive_article",
+    path: "/v2/utilitydive/article",
+    methods: ["GET", "POST"],
+    summary: "Utility Dive Article",
+    description:
+      "Read one Utility Dive story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Utility Dive article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "utilitydive-search",
+    operation: "utilitydive_search",
+    path: "/v2/utilitydive/search",
+    methods: ["GET", "POST"],
+    summary: "Utility Dive Search",
+    description: "List Utility Dive stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Utility Dive URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "v-20minutes-article",
+    operation: "v_20minutes_article",
+    path: "/v2/20minutes/article",
+    methods: ["GET", "POST"],
+    summary: "20 Minutes Article",
+    description:
+      "Read one 20 Minutes story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "20 Minutes article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "v-20minutes-search",
+    operation: "v_20minutes_search",
+    path: "/v2/20minutes/search",
+    methods: ["GET", "POST"],
+    summary: "20 Minutes Search",
+    description:
+      "List 20 Minutes stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a 20 Minutes URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "variety-article",
+    operation: "variety_article",
+    path: "/v2/variety/article",
+    methods: ["GET", "POST"],
+    summary: "Variety Article",
+    description:
+      "Read one Variety story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Variety article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "variety-search",
+    operation: "variety_search",
+    path: "/v2/variety/search",
+    methods: ["GET", "POST"],
+    summary: "Variety Search",
+    description: "List Variety stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Variety URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "verkkokauppa-product",
+    operation: "verkkokauppa_product",
+    path: "/v2/verkkokauppa/product",
+    methods: ["GET", "POST"],
+    summary: "Verkkokauppa Product",
+    description:
+      "One product on verkkokauppa.com. query is the full product URL. Prices stay in EUR. Sony WH-1000XM6 is 339 EUR, displayed 339,00, brand Sony, sku 986497, availability in stock.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Full verkkokauppa.com product URL or numeric id. Example: https://www.verkkokauppa.com/fi/product/986497/Sony-WH-1000XM6-vastamelukuulokkeet-musta",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the shop payload instead of the parsed product. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "verkkokauppa-search",
+    operation: "verkkokauppa_search",
+    path: "/v2/verkkokauppa/search",
+    methods: ["GET", "POST"],
+    summary: "Verkkokauppa Search",
+    description:
+      "Search verkkokauppa.com. query is a keyword such as sony, or a full search URL. Prices stay in EUR.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Keyword or a full verkkokauppa.com search URL. Example: sony",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Example: 2",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the shop payload instead of the parsed listing. Example: false",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "vestiairecollective-product",
     operation: "vestiairecollective_product",
     path: "/v2/vestiairecollective/product",
@@ -17709,6 +39875,147 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "Default false. true replaces results and pagination with result, the rendered HTML.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "vg247-article",
+    operation: "vg247_article",
+    path: "/v2/vg247/article",
+    methods: ["GET", "POST"],
+    summary: "VG247 Article",
+    description:
+      "Read one VG247 story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "VG247 article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "vg247-search",
+    operation: "vg247_search",
+    path: "/v2/vg247/search",
+    methods: ["GET", "POST"],
+    summary: "VG247 Search",
+    description: "List VG247 stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a VG247 URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "vikingcruises-search",
+    operation: "vikingcruises_search",
+    path: "/v2/vikingcruises/search",
+    methods: ["GET", "POST"],
+    summary: "Viking Ocean Cruises Search",
+    description:
+      "Search Viking ocean cruise itineraries by region or from a search URL. Each itinerary includes the route, the departure range, and the starting fare in US dollars. country, office, and currency on the URL leave the US catalog unchanged.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "A region such as Europe or North America, or a vikingcruises.com search URL. Empty returns 400. A URL on another host returns 400. A region is sent as Regions= on the ocean cruise search. country, of…",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Result page. The search payload is a single list, so 1 is the only page that returns itineraries. Any other positive page returns 404. Zero or a negative value returns 400.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          "Return the rendered HTML instead of the parsed itineraries.",
       },
       {
         name: "fields",
@@ -17889,6 +40196,196 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "virginvoyages-sailing",
+    operation: "virginvoyages_sailing",
+    path: "/v2/virginvoyages/sailing",
+    methods: ["GET", "POST"],
+    summary: "Virgin Voyages Sailing",
+    description:
+      "Fetch one Virgin Voyages itinerary. Returns the from-price, the ships, and every departure on that itinerary. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Required. Itinerary URL, pre-checkout URL, package code such as 4NKW, or voyage id.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description:
+          "Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. Use the same value as on search. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "virginvoyages-search",
+    operation: "virginvoyages_search",
+    path: "/v2/virginvoyages/search",
+    methods: ["GET", "POST"],
+    summary: "Virgin Voyages Search",
+    description:
+      "Search Virgin Voyages departures on the voyage planner. Each page returns 20 sailings, with the ship, dates, departure port, and the per-sailor price. A keyword such as Caribbean filters before paging. Pass currency as USD, GBP, AUD, CAD,…",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Optional. Keyword such as Key West or Caribbean, a package code such as 4NKW, or a virginvoyages.com voyage planner URL. Caribbean matches the region even when the title does not say it. An itinerary…",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Optional. Page number starting at 1. Each page returns 20 sailings. pagination.next points at the next page, or is null on the last page.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        required: false,
+        description:
+          "Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "vivanuncios-ad",
+    operation: "vivanuncios_ad",
+    path: "/v2/vivanuncios/ad",
+    methods: ["GET", "POST"],
+    summary: "Vivanuncios Ad",
+    description:
+      "Read one Vivanuncios listing from its URL. Returns the price, the covered area, the address and the full listing text.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Listing URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "vivanuncios-search",
+    operation: "vivanuncios_search",
+    path: "/v2/vivanuncios/search",
+    methods: ["GET", "POST"],
+    summary: "Vivanuncios Search",
+    description:
+      "Search Vivanuncios listings by place or results URL. Returns price, location, area and pagination.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A place or a full vivanuncios.com.mx results URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description:
+          "Page from 1. Replaces the trailing pN token, so p1 becomes p2.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "vivareal-property",
     operation: "vivareal_property",
     path: "/v2/vivareal/property",
@@ -17989,19 +40486,251 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "vox-article",
+    operation: "vox_article",
+    path: "/v2/vox/article",
+    methods: ["GET", "POST"],
+    summary: "Vox Article",
+    description:
+      "Read one Vox story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Vox article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "vox-search",
+    operation: "vox_search",
+    path: "/v2/vox/search",
+    methods: ["GET", "POST"],
+    summary: "Vox Search",
+    description: "List Vox stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description: "Keyword, a Vox URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "wallapop-ad",
+    operation: "wallapop_ad",
+    path: "/v2/wallapop/ad",
+    methods: ["GET", "POST"],
+    summary: "Wallapop Ad",
+    description:
+      "Read one Wallapop ad from its URL, including price, city, and the modification time the page publishes.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Wallapop item URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "wallapop-search",
+    operation: "wallapop_search",
+    path: "/v2/wallapop/search",
+    methods: ["GET", "POST"],
+    summary: "Wallapop Search",
+    description:
+      "List Wallapop classifieds for a keyword or a search URL, with the title, link, and price shown on each card.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Wallapop search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "walmart-product",
     operation: "walmart_product",
     path: "/v2/walmart/product",
     methods: ["GET", "POST"],
     summary: "Walmart Product",
     description:
-      "Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, images, fulfillment, specs, badges, and availability via browser rendering.",
+      "Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
-        description: "Full Walmart product page URL.",
+        description: "Walmart product URL or numeric item id.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, return {"result": html} instead of the parsed product.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "walmart-reviews",
+    operation: "walmart_reviews",
+    path: "/v2/walmart/reviews",
+    methods: ["GET", "POST"],
+    summary: "Walmart Reviews",
+    description:
+      "Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Item id, product URL, or reviews URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "sort",
+        type: "string",
+        required: false,
+        description: "Review sort.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, return {"result": html} instead of the parsed reviews.',
       },
       {
         name: "fields",
@@ -18035,13 +40764,91 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Walmart Search",
     description:
-      "Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering.",
+      "Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination.",
     params: [
       {
         name: "query",
         type: "string",
         required: true,
-        description: "Full Walmart search results URL.",
+        description: "Keyword or a Walmart search URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, return {"result": html} instead of the parsed cards.',
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "walmart-seller",
+    operation: "walmart_seller",
+    path: "/v2/walmart/seller",
+    methods: ["GET", "POST"],
+    summary: "Walmart Seller",
+    description:
+      "Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Catalog seller id or seller URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1.",
+      },
+      {
+        name: "sort",
+        type: "string",
+        required: false,
+        description: "Product sort.",
+      },
+      {
+        name: "facet",
+        type: "string",
+        required: false,
+        description: "Attribute filter. Separate pairs with ||.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, return {"result": html} instead of the parsed seller.',
       },
       {
         name: "fields",
@@ -18089,6 +40896,182 @@ export const COMMANDS: readonly CommandDefinition[] = [
         required: false,
         description:
           "Optional US ZIP code to localize Walmart store and inventory context for suggestions.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "warontherocks-article",
+    operation: "warontherocks_article",
+    path: "/v2/warontherocks/article",
+    methods: ["GET", "POST"],
+    summary: "War on the Rocks Article",
+    description:
+      "Read one War on the Rocks story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "War on the Rocks article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "warontherocks-search",
+    operation: "warontherocks_search",
+    path: "/v2/warontherocks/search",
+    methods: ["GET", "POST"],
+    summary: "War on the Rocks Search",
+    description:
+      "List War on the Rocks stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a War on the Rocks URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "washingtonpost-article",
+    operation: "washingtonpost_article",
+    path: "/v2/washingtonpost/article",
+    methods: ["GET", "POST"],
+    summary: "The Washington Post Article",
+    description:
+      "Read one The Washington Post story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "The Washington Post article URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "washingtonpost-search",
+    operation: "washingtonpost_search",
+    path: "/v2/washingtonpost/search",
+    methods: ["GET", "POST"],
+    summary: "The Washington Post Search",
+    description:
+      "List The Washington Post stories from the front page, a section URL, or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a The Washington Post URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -18313,6 +41296,14 @@ export const COMMANDS: readonly CommandDefinition[] = [
         description:
           "Maximum number of seconds to wait for the page to fully load before returning whatever has been rendered so far.",
         default: 30,
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description:
+          'When true, return {"result": html} instead of the raw HTML string. A proxy error page is still an error and is not returned.',
+        default: false,
       },
       {
         name: "fields",
@@ -18813,7 +41804,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Welcome to the Jungle Company",
     description:
-      "Welcome to the Jungle company profile: headcount, offices, sectors and website (1 credit).",
+      "Welcome to the Jungle company profile: headcount, offices, sectors and website (100 credits).",
     params: [
       {
         name: "query",
@@ -18862,7 +41853,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Welcome to the Jungle Search",
     description:
-      "Search Welcome to the Jungle jobs. Returns offer cards and pagination (1 credit).",
+      "Search Welcome to the Jungle jobs. Returns offer cards and pagination (100 credits).",
     params: [
       {
         name: "query",
@@ -18924,6 +41915,258 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: true,
         description: "A Wellfound company URL or company slug.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "whatnot-product",
+    operation: "whatnot_product",
+    path: "/v2/whatnot/product",
+    methods: ["GET", "POST"],
+    summary: "Whatnot Product",
+    description:
+      "Get one Whatnot listing, including price, seller, and the created date when the page prints one.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Listing URL or listing id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "whatnot-search",
+    operation: "whatnot_search",
+    path: "/v2/whatnot/search",
+    methods: ["GET", "POST"],
+    summary: "Whatnot Search",
+    description: "List Whatnot live shows and product listings for a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a Whatnot search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "willhaben-ad",
+    operation: "willhaben_ad",
+    path: "/v2/willhaben/ad",
+    methods: ["GET", "POST"],
+    summary: "Willhaben Ad",
+    description:
+      "Read one willhaben ad, including its price, location, published date, description, images, and seller.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Ad URL or numeric ad id.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "willhaben-search",
+    operation: "willhaben_search",
+    path: "/v2/willhaben/search",
+    methods: ["GET", "POST"],
+    summary: "Willhaben Search",
+    description:
+      "List willhaben classifieds for a keyword or a search URL, with price, location, and the date the card publishes.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Keyword or a willhaben search URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "worten-product",
+    operation: "worten_product",
+    path: "/v2/worten/product",
+    methods: ["GET", "POST"],
+    summary: "Worten Product",
+    description:
+      "Read one Worten Portugal product from its URL. Returns the brand, the stock, the GTIN, and the printed discount.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Product URL from search.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "worten-search",
+    operation: "worten_search",
+    path: "/v2/worten/search",
+    methods: ["GET", "POST"],
+    summary: "Worten Search",
+    description:
+      "Search Worten Portugal by keyword or search URL. Returns the current price, the struck price, and the printed discount.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "A keyword or a full worten.pt search URL.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page from 1. Page 2 is sent as page=2.",
+      },
+      {
+        name: "country",
+        type: "string",
+        required: false,
+        description: "pt.",
+        default: "pt",
       },
       {
         name: "fields",
@@ -19079,6 +42322,180 @@ export const COMMANDS: readonly CommandDefinition[] = [
         type: "string",
         required: false,
         description: "Language code, for example en, fr, de, ja, zh.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "yahoofinance-article",
+    operation: "yahoofinance_article",
+    path: "/v2/yahoofinance/article",
+    methods: ["GET", "POST"],
+    summary: "Yahoo Finance Article",
+    description:
+      "Read one Yahoo Finance story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Yahoo Finance article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "yahoofinance-search",
+    operation: "yahoofinance_search",
+    path: "/v2/yahoofinance/search",
+    methods: ["GET", "POST"],
+    summary: "Yahoo Finance Search",
+    description: "List Yahoo Finance stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Yahoo Finance URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "yahoosports-article",
+    operation: "yahoosports_article",
+    path: "/v2/yahoosports/article",
+    methods: ["GET", "POST"],
+    summary: "Yahoo Sports Article",
+    description:
+      "Read one Yahoo Sports story: headline, byline, timestamps, and paragraphs.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description: "Yahoo Sports article URL.",
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "yahoosports-search",
+    operation: "yahoosports_search",
+    path: "/v2/yahoosports/search",
+    methods: ["GET", "POST"],
+    summary: "Yahoo Sports Search",
+    description: "List Yahoo Sports stories from the front page or a keyword.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: false,
+        description:
+          "Keyword, a Yahoo Sports URL, or empty for the front page.",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number. Starts at 1.",
+        default: 1,
       },
       {
         name: "fields",
@@ -19315,13 +42732,123 @@ export const COMMANDS: readonly CommandDefinition[] = [
     ],
   },
   {
+    command: "zalando-product",
+    operation: "zalando_product",
+    path: "/v2/zalando/product",
+    methods: ["GET", "POST"],
+    summary: "Zalando Product",
+    description:
+      "Read a Zalando product page. The shop and the currency follow the URL host.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Zalando product URL ending in .html. The shop and the currency follow the host.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed product.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
+    command: "zalando-search",
+    operation: "zalando_search",
+    path: "/v2/zalando/search",
+    methods: ["GET", "POST"],
+    summary: "Zalando Search",
+    description:
+      "Search a Zalando country shop. region is the host suffix (at, be, bg, ch, co.uk, cz, de, dk, ee, es, fi, fr, gr, hr, hu, ie, it, lt, lu, lv, nl, no, pl, pt, ro, se, si, sk). A keyword opens that shop. A full URL keeps its host.",
+    params: [
+      {
+        name: "query",
+        type: "string",
+        required: true,
+        description:
+          "Keyword or Zalando catalogue URL. A keyword is searched on the region shop. A full URL keeps its host. .co.uk /catalogue/ is read as /catalog/.",
+      },
+      {
+        name: "region",
+        type: "string",
+        required: false,
+        description:
+          "Host suffix of the Zalando shop. A keyword opens www.zalando.{region} on that shop's catalogue path. A full URL keeps its host. One of at, be, bg, ch, co.uk, cz, de, dk, ee, es, fi, fr, gr, hr, hu, i…",
+        default: "fr",
+      },
+      {
+        name: "page",
+        type: "number",
+        required: false,
+        description: "Page number, starting at 1. Sent as p.",
+      },
+      {
+        name: "return_page_source",
+        type: "boolean",
+        required: false,
+        description: "Return the page HTML instead of the parsed results.",
+        default: false,
+      },
+      {
+        name: "fields",
+        type: "string",
+        required: false,
+        description:
+          "Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.",
+      },
+      {
+        name: "is_async",
+        type: "boolean",
+        required: false,
+        description:
+          "Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).",
+        default: false,
+      },
+      {
+        name: "soft_fail",
+        type: "boolean",
+        required: false,
+        description:
+          "Return HTTP 200 even when an error occurs; the error is then in the response body.",
+        default: false,
+      },
+    ],
+  },
+  {
     command: "zapimoveis-ad",
     operation: "zapimoveis_ad",
     path: "/v2/zapimoveis/ad",
     methods: ["GET", "POST"],
     summary: "Zap Imóveis Ad",
     description:
-      "Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (1 credit).",
+      "Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (100 credits).",
     params: [
       {
         name: "query",
@@ -19362,7 +42889,7 @@ export const COMMANDS: readonly CommandDefinition[] = [
     methods: ["GET", "POST"],
     summary: "Zap Imóveis Search",
     description:
-      "Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (1 credit).",
+      "Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (100 credits).",
     params: [
       {
         name: "query",

@@ -213,7 +213,7 @@ describe("piloterr CLI", () => {
   });
 
   it("has one command per endpoint", () => {
-    assert.equal(COMMANDS.length, 392);
+    assert.equal(COMMANDS.length, 897);
     assert.equal(new Set(COMMANDS.map((c) => c.command)).size, COMMANDS.length);
   });
 });

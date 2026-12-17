@@ -1,6 +1,6 @@
 {
   "name": "@piloterr/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official command-line interface for the Piloterr web scraping API.",
   "type": "module",
   "bin": {
@@ -46,7 +46,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@piloterr/sdk": "^0.1.0"
+    "@piloterr/sdk": "^0.2.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
